@@ -14,6 +14,37 @@ import { isIP } from 'node:net';
 export const DEFAULT_BASE = 'https://rankbyai.live';
 const UA = 'rankbyai-skills/1.0 (open source skill; reads public pages only)';
 const MAX_REDIRECTS = 5;
+/** The most of one answer that is read. Past it the download stops: a page cannot fill the memory. */
+export const MAX_BYTES = 2_000_000;
+
+/**
+ * The body as text, at most `maxBytes` of it. The stream is read piece by piece and cancelled once the limit is
+ * reached, so a large or endless answer is never held whole. An answer without a stream (a stub) is read as text.
+ */
+export async function readCapped(res, maxBytes = MAX_BYTES) {
+  const reader = res.body?.getReader?.();
+  if (!reader) return String(await res.text()).slice(0, maxBytes);
+  const decoder = new TextDecoder();
+  let out = '';
+  let bytes = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      const room = maxBytes - bytes;
+      const piece = value.byteLength > room ? value.subarray(0, room) : value;
+      bytes += piece.byteLength;
+      out += decoder.decode(piece, { stream: true });
+      if (bytes >= maxBytes) {
+        await reader.cancel().catch(() => {});
+        break;
+      }
+    }
+  } finally {
+    reader.releaseLock?.();
+  }
+  return out + decoder.decode();
+}
 
 /** The base URL: the flag, then RANKBYAI_BASE, then the default. Only its origin is used. */
 export function baseOrigin(flag) {
@@ -160,7 +191,7 @@ export class Net {
    * as their site.
    * @returns {Promise<{ ok: boolean, status: number|null, url: string, type: string, text: string, error?: string, redirect?: { host: string, why: string } }>}
    */
-  async get(url, { accept = 'text/markdown', home = false, maxBytes = 2_000_000, timeoutMs = 15_000 } = {}) {
+  async get(url, { accept = 'text/markdown', home = false, maxBytes = MAX_BYTES, timeoutMs = 15_000 } = {}) {
     let current = url;
     if (!this.allowed(current)) throw new Error(`Refused: ${current} is not one of the public pages these skills read.`);
     const doFetch = this.fetchImpl ?? globalThis.fetch;
@@ -195,7 +226,7 @@ export class Net {
         current = next;
         continue;
       }
-      const text = (await res.text()).slice(0, maxBytes);
+      const text = await readCapped(res, maxBytes);
       return { ok: res.status >= 200 && res.status < 300, status: res.status, url: current, type: res.headers?.get?.('content-type') ?? '', text };
     }
     return { ok: false, status: null, url: current, type: '', text: '', error: 'too many redirects' };

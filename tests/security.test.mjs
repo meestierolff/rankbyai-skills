@@ -171,3 +171,25 @@ describe('a redirect the check did not follow, in the report', () => {
     assert.match(markdown, /Serve the home page over https/);
   });
 });
+
+describe('a large answer is not read whole', () => {
+  it('stops reading at the limit and cancels the stream, also when the answer never ends', async () => {
+    let pulled = 0;
+    let cancelled = false;
+    const chunk = new TextEncoder().encode('x'.repeat(1000));
+    const endless = new ReadableStream({
+      pull(controller) { pulled += 1; controller.enqueue(chunk); },
+      cancel() { cancelled = true; },
+    });
+    const text = await netlib.readCapped(new Response(endless), 5_500);
+    assert.equal(text.length, 5_500);
+    assert.equal(cancelled, true);
+    assert.ok(pulled <= 8, `pulled ${pulled} pieces for a 5,500-byte limit`);
+  });
+
+  it('keeps a short answer whole, and a stub without a stream still reads', async () => {
+    assert.equal(await netlib.readCapped(new Response('kort antwoord'), 1_000), 'kort antwoord');
+    assert.equal(await netlib.readCapped({ text: async () => 'abcdef' }, 3), 'abc');
+    assert.equal(netlib.MAX_BYTES, 2_000_000);
+  });
+});
