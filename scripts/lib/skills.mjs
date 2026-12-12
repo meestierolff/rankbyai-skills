@@ -1,5 +1,5 @@
 /**
- * The skills as functions: each reads what it needs through a Net (public RankbyAI pages and the user's own site)
+ * The skills as functions: each reads what it needs through a Net (public Rank By AI pages and the user's own site)
  * and renders one report in the user's language, ending with the one note. The CLI in ../rankbyai.mjs calls these;
  * the tests call them with a stubbed fetch.
  */

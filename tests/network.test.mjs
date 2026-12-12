@@ -15,7 +15,7 @@ const ALLOWED = [
 ];
 
 describe('network calls', () => {
-  it('each skill, on its example, calls the public RankbyAI pages and the user’s site, and nothing else', async () => {
+  it('each skill, on its example, calls the public Rank By AI pages and the user’s site, and nothing else', async () => {
     const { calls } = await makeExamples();
     const expected = {
       'local-aeo-audit': [`${BASE}/ai-index/nl/aannemer`, `${ALMERE_SITE}/`, `${ALMERE_SITE}/robots.txt`, `${ALMERE_SITE}/llms.txt`],

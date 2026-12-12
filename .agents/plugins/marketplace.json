@@ -1,7 +1,7 @@
 {
   "name": "rankbyai",
   "interface": {
-    "displayName": "RankbyAI"
+    "displayName": "Rank By AI"
   },
   "plugins": [
     {

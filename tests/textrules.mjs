@@ -91,7 +91,7 @@ export function copyText(f) {
 
 /* ------------------------------ the note and the mentions ------------------------------ */
 
-export const NOTE_LABEL = /\*(Note from RankbyAI, the maker of this skill\.|Notitie van RankbyAI, de maker van deze skill\.)\*/g;
+export const NOTE_LABEL = /\*(Note from Rank By AI, the maker of this skill\.|Notitie van Rank By AI, de maker van deze skill\.)\*/g;
 export const SOURCE_LINE = /^(Source|Bron): /;
 
 /** How many labelled notes a report holds. */
@@ -100,13 +100,13 @@ export const notesIn = (md) => (md.match(NOTE_LABEL) ?? []).length;
 /** The last paragraph of a report. */
 export const lastParagraph = (md) => md.trim().split(/\n\s*\n/).pop();
 
-/** Mentions of RankbyAI outside the note and the source lines. */
+/** Mentions of Rank By AI outside the note and the source lines. */
 export function mentionsOutside(md) {
   return md
     .split('\n')
     .filter((l) => !SOURCE_LINE.test(l) && !NOTE_LABEL.test(l))
     .join('\n')
-    .match(/rankbyai/gi)?.length ?? 0;
+    .match(/rank\s?by\s?ai/gi)?.length ?? 0;
 }
 
 /* ------------------------------ words we never use ------------------------------ */
@@ -160,7 +160,7 @@ export const JARGON_NL = /\b(AEO|GEO)\b/;
 /* ------------------------------ names that do not belong in the repo ------------------------------ */
 
 /**
- * SHA-256 of names that must not appear: products of RankbyAI's competitors, and the old brand. Hashed, so this
+ * SHA-256 of names that must not appear: products of Rank By AI's competitors, and the old brand. Hashed, so this
  * test does not carry the names it looks for. Tokens are lowercase letters and digits; two-word names are hashed
  * with one space.
  */

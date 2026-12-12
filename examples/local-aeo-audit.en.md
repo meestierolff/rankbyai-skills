@@ -4,7 +4,7 @@ Read on 12 December 2026. Answers and search results vary from one time to the n
 
 ## Where answers look in Almere
 
-Source: RankbyAI’s citation index, counted on 8 December 2026. https://rankbyai.live/ai-index/nl/aannemer
+Source: Rank By AI’s citation index, counted on 8 December 2026. https://rankbyai.live/ai-index/nl/aannemer
 
 In Almere the index ran 2 Google searches for aannemer, on 5 December 2026. These sites came back:
 
@@ -38,4 +38,4 @@ The businesses’ own sites in these searches: 10. The index counts them and nam
 
 ---
 
-*Note from RankbyAI, the maker of this skill.* This is one snapshot from the index, plus a check of the site. For agencies, RankbyAI measures the AI answers themselves on a schedule, keeps the history and writes the client reports, with lifetime access on your own keys: https://rankbyai.live/lifetime?ref=skill
+*Note from Rank By AI, the maker of this skill.* This is one snapshot from the index, plus a check of the site. For agencies, Rank By AI measures the AI answers themselves on a schedule, keeps the history and writes the client reports, with lifetime access on your own keys: https://rankbyai.live/lifetime?ref=skill

@@ -1,6 +1,6 @@
 /**
  * A fake web for the tests: globalThis.fetch is never called. Each test builds a stub from the fixtures, which are
- * the site's real Markdown (generated from its code under the RankbyAI brand, trimmed) and two fictional sites on
+ * the site's real Markdown (generated from its code under the Rank By AI brand, trimmed) and two fictional sites on
  * the reserved .example domain.
  */
 import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';

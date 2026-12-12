@@ -2,7 +2,7 @@
 
 > 181 searches for dakdekker in 109 places in the Netherlands. Index counted on 8 December 2026.
 
-Counts from RankbyAI's citation index: Google searches for a trade in a place, and the sites that came back. A business's own site is counted, never listed. Answers and search results change from one time to the next: these are counts of what came back, not a ranking promise.
+Counts from Rank By AI's citation index: Google searches for a trade in a place, and the sites that came back. A business's own site is counted, never listed. Answers and search results change from one time to the next: these are counts of what came back, not a ranking promise.
 
 Page: https://rankbyai.live/ai-index/nl/dakdekker
 

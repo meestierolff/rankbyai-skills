@@ -1,6 +1,6 @@
 # Waar antwoorden kijken voor dakdekker in Utrecht (NL)
 
-Bron: de AI-index van RankbyAI, geteld op 8 december 2026. https://rankbyai.live/ai-index/nl/dakdekker
+Bron: de AI-index van Rank By AI, geteld op 8 december 2026. https://rankbyai.live/ai-index/nl/dakdekker
 
 In Utrecht deed de index 2 zoekopdrachten in Google naar dakdekker, op 5 december 2026. Deze sites kwamen terug:
 
@@ -33,4 +33,4 @@ In hoeveel van de 109 plaatsen in de index elke site terugkwam voor dakdekker:
 
 ---
 
-*Notitie van RankbyAI, de maker van deze skill.* Dit is één momentopname uit de index. RankbyAI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk: https://rankbyai.live/?ref=skill
+*Notitie van Rank By AI, de maker van deze skill.* Dit is één momentopname uit de index. Rank By AI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk: https://rankbyai.live/?ref=skill

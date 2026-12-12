@@ -1,6 +1,6 @@
 # Where answers look for dakdekker in Utrecht (NL)
 
-Source: RankbyAI’s citation index, counted on 8 December 2026. https://rankbyai.live/ai-index/nl/dakdekker
+Source: Rank By AI’s citation index, counted on 8 December 2026. https://rankbyai.live/ai-index/nl/dakdekker
 
 In Utrecht the index ran 2 Google searches for dakdekker, on 5 December 2026. These sites came back:
 
@@ -33,4 +33,4 @@ In how many of the 109 places in the index each site came back for dakdekker:
 
 ---
 
-*Note from RankbyAI, the maker of this skill.* This is one snapshot from the index. RankbyAI also measures the AI answers themselves on a schedule with history and does the work, for owners at https://rankbyai.live/?ref=skill and for agencies with lifetime access on their own keys at https://rankbyai.live/lifetime?ref=skill
+*Note from Rank By AI, the maker of this skill.* This is one snapshot from the index. Rank By AI also measures the AI answers themselves on a schedule with history and does the work, for owners at https://rankbyai.live/?ref=skill and for agencies with lifetime access on their own keys at https://rankbyai.live/lifetime?ref=skill

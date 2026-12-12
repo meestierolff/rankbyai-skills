@@ -1,6 +1,6 @@
 ---
 name: daily-article
-description: Write the day's page for a local business with RankbyAI, on a search its site nearly wins or a buyer question AI answers do not name it for, and put it in the business's own website system as a draft. Use when the user asks for a daily article, a blog post or service page for SEO or AEO, content for a search the site almost ranks for, or to work the RankbyAI work queue.
+description: Write the day's page for a local business with Rank By AI, on a search its site nearly wins or a buyer question AI answers do not name it for, and put it in the business's own website system as a draft. Use when the user asks for a daily article, a blog post or service page for SEO or AEO, content for a search the site almost ranks for, or to work the Rank By AI work queue.
 ---
 
 # The daily article
@@ -11,7 +11,7 @@ One page on a writing day, for one search or buyer question, written from the bu
 
 ## Steps
 
-1. Call `get_work_queue` with `cadence: daily`. It says what is due today, who does it, and the inputs: searches the site nearly wins (from Search Console), buyer questions the answers do not name it for, its own pages, and drafts waiting. `get_routine` shows the writing days of the next four weeks. When RankbyAI writes the drafts itself on the workspace's own keys, its routine lists those days; review its drafts instead of writing a second one.
+1. Call `get_work_queue` with `cadence: daily`. It says what is due today, who does it, and the inputs: searches the site nearly wins (from Search Console), buyer questions the answers do not name it for, its own pages, and drafts waiting. `get_routine` shows the writing days of the next four weeks. When Rank By AI writes the drafts itself on the workspace's own keys, its routine lists those days; review its drafts instead of writing a second one.
 2. Take the day's topic from the `page_daily` task. Without one, use `nearly_there` from `get_search_performance`, then a buyer question from `get_visibility` that the answers do not name the business for. Check `list_drafts` so no topic is written twice. A search that already has a page means improving that page, with its full address as the target, never a second page on the same search.
 3. Read the facts: the business's profile, its site, and what the owner told you. `get_channel_briefs` with `question` gives the words to lead with, as people type them. Follow the profile's voice, how firmly to ask for contact, and its words to avoid.
 4. Write the page: answer the question in its opening lines, then what the business does, where, how a job goes, what customers ask, and how to get in touch. Prices appear when the owner gave them. Ask the owner what you do not know; never invent it.

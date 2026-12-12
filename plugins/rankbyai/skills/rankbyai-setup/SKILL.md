@@ -1,11 +1,11 @@
 ---
 name: rankbyai-setup
-description: Set up a local business in RankbyAI from an AI assistant. Connect the MCP server, add the business and its profile, see which sites AI answers in its trade and town lean on, agree the buyer questions to measure, and put the starting work on its list. Use when the user wants to start with RankbyAI, add a business or a client, or asks how to get a local business named by ChatGPT, Perplexity or Gemini.
+description: Set up a local business in Rank By AI from an AI assistant. Connect the MCP server, add the business and its profile, see which sites AI answers in its trade and town lean on, agree the buyer questions to measure, and put the starting work on its list. Use when the user wants to start with Rank By AI, add a business or a client, or asks how to get a local business named by ChatGPT, Perplexity or Gemini.
 ---
 
-# Set up a business in RankbyAI
+# Set up a business in Rank By AI
 
-RankbyAI plans, writes, proves and measures the work that gets a local business named by AI assistants (ChatGPT, Perplexity, Gemini) and found on Google. This skill takes a new business from nothing to a work list. It costs nothing unless the user says yes to a measurement at the end.
+Rank By AI plans, writes, proves and measures the work that gets a local business named by AI assistants (ChatGPT, Perplexity, Gemini) and found on Google. This skill takes a new business from nothing to a work list. It costs nothing unless the user says yes to a measurement at the end.
 
 ## Before you start
 
@@ -17,7 +17,7 @@ RankbyAI plans, writes, proves and measures the work that gets a local business 
 1. Call `list_businesses` to see whether the business is there already.
 2. Call `add_business` with `name`, `city`, `country` (two letters) and `primary_category` (the trade as customers say it). Without `confirm` it says what it would do. Call it again with `confirm: true` once the user agrees, and keep the id it returns.
 3. Call `update_business_profile` with the facts the user or the business's own site gives: `description`, `scope` (`local` for a plumber, `national` for a web shop), `topics`, `website`, `competitors` and `lang`. Never invent a fact; ask.
-4. Call `list_citation_sources`. It lists the sites an answer about this trade and town can lean on, from RankbyAI's citation index, before any measurement. Show the list with the evidence for each site: cited by an AI answer, or found in the searches.
+4. Call `list_citation_sources`. It lists the sites an answer about this trade and town can lean on, from Rank By AI's citation index, before any measurement. Show the list with the evidence for each site: cited by an AI answer, or found in the searches.
 5. Call `suggest_questions` and show the questions to the user. Replace generic ones with the jobs customers ask for, keep the town in each, and leave out any question that names the business. Save the set with `set_questions`, and say that changing it later makes measurements harder to compare.
 6. Call `plan_actions` to put the playbook's steps on the list. `get_playbook` says how each step is done and how someone else can check it. `list_actions` shows the list.
 7. Call `check_site` with `add_fixes: true`. It says whether Google, Bing and the AI crawlers can read the site and whether the home page says what the business does and where, and puts the fixes on the list.

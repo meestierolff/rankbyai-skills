@@ -13,4 +13,4 @@ Vul elke [vraag de eigenaar: …] in met de feiten van de eigenaar; verzin niets
 
 ---
 
-*Notitie van RankbyAI, de maker van deze skill.* Dit zijn concepten; er is niets gepubliceerd. RankbyAI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk: https://rankbyai.live/?ref=skill
+*Notitie van Rank By AI, de maker van deze skill.* Dit zijn concepten; er is niets gepubliceerd. Rank By AI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk: https://rankbyai.live/?ref=skill

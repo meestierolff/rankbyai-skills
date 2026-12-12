@@ -1,6 +1,6 @@
 # Questions buyers ask about aannemer in Almere
 
-Source: RankbyAI’s prompt generator, made from templates in Dutch; nothing was sent to an AI and nothing was stored. https://rankbyai.live/ai-prompt-generator?trade=aannemer&place=Almere&lang=nl
+Source: Rank By AI’s prompt generator, made from templates in Dutch; nothing was sent to an AI and nothing was stored. https://rankbyai.live/ai-prompt-generator?trade=aannemer&place=Almere&lang=nl
 
 ## In the words of the trade
 
@@ -28,4 +28,4 @@ Source: RankbyAI’s prompt generator, made from templates in Dutch; nothing was
 
 ---
 
-*Note from RankbyAI, the maker of this skill.* These questions come from templates; nothing was asked. For agencies, RankbyAI measures the AI answers themselves on a schedule, keeps the history and writes the client reports, with lifetime access on your own keys: https://rankbyai.live/lifetime?ref=skill
+*Note from Rank By AI, the maker of this skill.* These questions come from templates; nothing was asked. For agencies, Rank By AI measures the AI answers themselves on a schedule, keeps the history and writes the client reports, with lifetime access on your own keys: https://rankbyai.live/lifetime?ref=skill

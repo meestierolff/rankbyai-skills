@@ -1,6 +1,6 @@
 ---
 name: ai-visibility-audit
-description: Audit how a local business shows up in ChatGPT, Perplexity, Gemini and Google Maps with RankbyAI, and report the few changes most likely to get it named, each tied to the answers and pages behind it. Use when the user asks for an AI visibility audit, a GEO or AEO audit, why AI assistants recommend competitors, where a business is missing on the map, or what to fix on its site.
+description: Audit how a local business shows up in ChatGPT, Perplexity, Gemini and Google Maps with Rank By AI, and report the few changes most likely to get it named, each tied to the answers and pages behind it. Use when the user asks for an AI visibility audit, a GEO or AEO audit, why AI assistants recommend competitors, where a business is missing on the map, or what to fix on its site.
 ---
 
 # AI visibility audit
@@ -31,7 +31,7 @@ Find the work most likely to get a business named in AI answers and found on Goo
 ## 4. The site
 
 1. Call `get_site_check` for the stored check, or `check_site` with `add_fixes: true` to read the site again: robots.txt, the sitemap, llms.txt, the title, heading, structured data, phone and address.
-2. RankbyAI's audit tools give the same check as a plan by priority: `run_audit` with `service` and `confirm: true`, then `get_audit` with the `audit_id`, or the `fix_plan` prompt with that id. P0 is reach (crawlers blocked, the site not readable); P1 is what the page says.
+2. Rank By AI's audit tools give the same check as a plan by priority: `run_audit` with `service` and `confirm: true`, then `get_audit` with the `audit_id`, or the `fix_plan` prompt with that id. P0 is reach (crawlers blocked, the site not readable); P1 is what the page says.
 3. With the connections in place (`list_connections`), `get_ai_crawlers` shows which AI bots read the site and where they hit errors, and `get_search_performance` the searches the site nearly wins.
 
 ## 5. The report

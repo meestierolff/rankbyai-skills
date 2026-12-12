@@ -2,7 +2,7 @@
 
 > 0 searches for seo agency in 0 places in the United States. Index counted on not yet.
 
-Counts from RankbyAI's citation index: Google searches for a trade in a place, and the sites that came back. A business's own site is counted, never listed. Answers and search results change from one time to the next: these are counts of what came back, not a ranking promise.
+Counts from Rank By AI's citation index: Google searches for a trade in a place, and the sites that came back. A business's own site is counted, never listed. Answers and search results change from one time to the next: these are counts of what came back, not a ranking promise.
 
 Page: https://rankbyai.live/ai-index/us/seo-agency
 

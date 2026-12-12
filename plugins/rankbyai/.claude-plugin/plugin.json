@@ -1,10 +1,10 @@
 {
   "name": "rankbyai",
-  "displayName": "RankbyAI",
+  "displayName": "Rank By AI",
   "version": "2.0.0",
   "description": "Get a local business named by ChatGPT, Perplexity and Gemini and found on Google: measure the answers, see which sites they lean on, write the pages and listings, and report the counts each month.",
   "author": {
-    "name": "RankbyAI",
+    "name": "Rank By AI",
     "url": "https://rankbyai.live"
   },
   "homepage": "https://rankbyai.live",

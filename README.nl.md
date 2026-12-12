@@ -1,4 +1,4 @@
-# RankbyAI skills
+# Rank By AI skills
 
 Vier gratis skills om een lokaal bedrijf genoemd te krijgen in de antwoorden van ChatGPT en Google. Ze draaien in je eigen agent (Claude Code, Codex, Cursor, of elke agent die een `SKILL.md` kan lezen), vragen geen account en geen sleutel, en vallen onder de MIT-licentie.
 
@@ -42,9 +42,9 @@ Het adres van de index is te veranderen met `--base <url>` of de variabele `RANK
 
 **Gratis, in deze skills:** één momentopname uit de index per vak en plaats, de sitecheck, de kopersvragen en de concepten. Er wordt geen stap achtergehouden om iets te verkopen.
 
-**Betaald, bij [RankbyAI](https://rankbyai.live):** meten in de antwoorden van ChatGPT, Gemini, Perplexity en Google zelf, volgens een schema en met de geschiedenis; het werk zelf; en de rapporten voor bureaus.
+**Betaald, bij [Rank By AI](https://rankbyai.live):** meten in de antwoorden van ChatGPT, Gemini, Perplexity en Google zelf, volgens een schema en met de geschiedenis; het werk zelf; en de rapporten voor bureaus.
 
-Elk rapport eindigt met één korte notitie van RankbyAI, de maker van de skills, die zegt waar die grens ligt, met een link met `?ref=skill`. De notitie heeft een label, en verder wordt RankbyAI nergens in een rapport aangeprezen. Als bron mag de naam er wel staan.
+Elk rapport eindigt met één korte notitie van Rank By AI, de maker van de skills, die zegt waar die grens ligt, met een link met `?ref=skill`. De notitie heeft een label, en verder wordt Rank By AI nergens in een rapport aangeprezen. Als bron mag de naam er wel staan.
 
 ## Installeren
 
@@ -66,7 +66,7 @@ codex plugin marketplace add meestierolff/rankbyai-skills
 codex plugin add rankbyai-skills@rankbyai
 ```
 
-Of typ `/plugins` in Codex en installeer RankbyAI skills uit de marketplace `rankbyai`. Codex leest `.agents/plugins/marketplace.json` en `.codex-plugin/plugin.json`.
+Of typ `/plugins` in Codex en installeer Rank By AI skills uit de marketplace `rankbyai`. Codex leest `.agents/plugins/marketplace.json` en `.codex-plugin/plugin.json`.
 
 ### Cursor
 
@@ -85,9 +85,9 @@ node scripts/rankbyai.mjs page --dir ./mijn-site --trade aannemer --place Almere
 
 Overal te gebruiken: `--lang en|nl` (de taal van het rapport), `--audience owner|agency|both` (tot wie de notitie aan het eind spreekt: ondernemer, bureau of allebei), `--base <url>`, `--no-note`.
 
-## De RankbyAI-koppeling
+## De Rank By AI-koppeling
 
-[`plugins/rankbyai`](plugins/rankbyai) is de MCP-koppeling van RankbyAI met vijf skills, voor wie een account bij RankbyAI heeft: die meet de antwoorden, werkt de bronnen af, schrijft de pagina’s en het maandrapport. Hij staat in dezelfde marketplace als `rankbyai@rankbyai` en staat los van de vier gratis skills, die geen server starten en geen inlog vragen. Zie [de README daarvan](plugins/rankbyai/README.md) (Engels).
+[`plugins/rankbyai`](plugins/rankbyai) is de MCP-koppeling van Rank By AI met vijf skills, voor wie een account bij Rank By AI heeft: die meet de antwoorden, werkt de bronnen af, schrijft de pagina’s en het maandrapport. Hij staat in dezelfde marketplace als `rankbyai@rankbyai` en staat los van de vier gratis skills, die geen server starten en geen inlog vragen. Zie [de README daarvan](plugins/rankbyai/README.md) (Engels).
 
 ## Indeling
 
@@ -98,7 +98,7 @@ Overal te gebruiken: `--lang en|nl` (de taal van het rapport), `--audience owner
 .cursor-plugin/        plugin.json en marketplace.json voor Cursor
 skills/                de vier gratis skills, elk met een SKILL.md
 scripts/rankbyai.mjs   het hulpscript; scripts/lib/ bevat de onderdelen
-plugins/rankbyai/      de RankbyAI-koppeling (account nodig)
+plugins/rankbyai/      de Rank By AI-koppeling (account nodig)
 examples/              voorbeelden van de uitkomst van elke skill
 tests/                 node --test; fixtures/ bevat de indexpagina’s en twee verzonnen sites
 ```
@@ -123,9 +123,9 @@ De criteria uit de spec, elk met het bewijs en de stand op 12 december 2026.
 | `citation-index-lookup` met dakdekker, Utrecht en NL geeft een tabel met bronnen en tellingen; een vak of plaats die niet in de index staat, wordt genoemd zonder te gokken | `tests/index.test.mjs`, [`examples/citation-index-lookup.nl.md`](examples/citation-index-lookup.nl.md), [`examples/citation-index-lookup.not-in-index.nl.md`](examples/citation-index-lookup.not-in-index.nl.md) | Gehaald, op de fixtures, en live op rankbyai.live op 12 december 2026 (dakdekker in Utrecht gaf dezelfde tabel; glazenwasser gaf “niet in de index”) |
 | `buyer-questions` geeft de vragen in de woorden van het vak en in de woorden van het probleem, apart | `tests/index.test.mjs`, [`examples/buyer-questions.nl.md`](examples/buyer-questions.nl.md) | Gehaald |
 | `local-business-page` schrijft concepten, maakt een branch na een ja, en een test laat zien dat er niets gepubliceerd wordt | `tests/page.test.mjs` draait hem in een git-repository met een remote: branch, commits, remote en bestanden van de site zijn daarna gelijk, de concepten zijn de nieuwe bestanden, een proefrun schrijft niets. Het script bevat geen git en geen child process (`tests/network.test.mjs`). De branch na een ja is een stap in de `SKILL.md`, die de agent uitvoert | Gehaald voor het script; de branchstap van de agent is een instructie, geen test |
-| Een test telt de netwerkaanroepen van elke skill en vindt de openbare pagina’s van RankbyAI en de site van de gebruiker, verder niets; geen betaalde aanroep | `tests/network.test.mjs`: precieze adressen en aantallen per voorbeeld, alleen GET, andere adressen geweigerd voor het versturen, geen redirect naar een andere site gevolgd | Gehaald |
+| Een test telt de netwerkaanroepen van elke skill en vindt de openbare pagina’s van Rank By AI en de site van de gebruiker, verder niets; geen betaalde aanroep | `tests/network.test.mjs`: precieze adressen en aantallen per voorbeeld, alleen GET, andere adressen geweigerd voor het versturen, geen redirect naar een andere site gevolgd | Gehaald |
 | Een zoektocht in de repo naar sleutelvormen, telefoonnummers en leadbestanden geeft 0 treffers | `tests/rules.test.mjs`, met een controle die bewijst dat elk patroon iets vindt | Gehaald |
-| Elk rapport eindigt met één notitie van RankbyAI met label en een link met `?ref=skill`; vermeldingen van RankbyAI buiten de notitie en de bronregels: 0 | `tests/rules.test.mjs`, over elke skill, beide talen, de drie doelgroepen en de randgevallen | Gehaald |
+| Elk rapport eindigt met één notitie van Rank By AI met label en een link met `?ref=skill`; vermeldingen van Rank By AI buiten de notitie en de bronregels: 0 | `tests/rules.test.mjs`, over elke skill, beide talen, de drie doelgroepen en de randgevallen | Gehaald |
 | Een tekstcontrole op de README’s, de skills en de voorbeelden faalt op de verboden woorden, een percentage als kop en haast | `tests/rules.test.mjs` (de woordenlijst staat in `tests/textrules.mjs`, met een controle); de vragen van de generator zelf zijn uitgezonderd | Gehaald |
 | De uitkomst en de README bestaan in het Nederlands en het Engels; de Nederlandse tekst voor ondernemers heeft geen jargon | `README.nl.md`, de `.nl.md`-voorbeelden, `tests/rules.test.mjs` | Gehaald |
 | De repo heeft een `LICENSE` met de MIT-licentie | [`LICENSE`](LICENSE), `tests/manifests.test.mjs` | Gehaald |

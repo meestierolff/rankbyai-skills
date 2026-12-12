@@ -1,4 +1,4 @@
-# RankbyAI skills
+# Rank By AI skills
 
 Four free skills for getting a local business named in AI answers and found in local search. They run in your own agent (Claude Code, Codex, Cursor, or any agent that can read a `SKILL.md`), need no account and no key, and are MIT licensed.
 
@@ -42,9 +42,9 @@ The address of the index can be changed with `--base <url>` or the `RANKBYAI_BAS
 
 **Free, in these skills:** one snapshot from the index per trade and place, the site check, the buyer questions and the drafts. No step is held back to sell something.
 
-**Paid, at [RankbyAI](https://rankbyai.live):** measuring in the AI answers themselves (ChatGPT, Gemini, Perplexity, Google) on a schedule, with the history; the work itself; and the reports for agencies.
+**Paid, at [Rank By AI](https://rankbyai.live):** measuring in the AI answers themselves (ChatGPT, Gemini, Perplexity, Google) on a schedule, with the history; the work itself; and the reports for agencies.
 
-Each report ends with one short note from RankbyAI, the maker of the skills, that says where that line is, with a link that carries `?ref=skill`. The note is labelled, and RankbyAI is promoted nowhere else in a report. It may be named as the data source.
+Each report ends with one short note from Rank By AI, the maker of the skills, that says where that line is, with a link that carries `?ref=skill`. The note is labelled, and Rank By AI is promoted nowhere else in a report. It may be named as the data source.
 
 ## Install
 
@@ -66,7 +66,7 @@ codex plugin marketplace add meestierolff/rankbyai-skills
 codex plugin add rankbyai-skills@rankbyai
 ```
 
-Or enter `/plugins` in Codex and install RankbyAI skills from the `rankbyai` marketplace. Codex reads `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`.
+Or enter `/plugins` in Codex and install Rank By AI skills from the `rankbyai` marketplace. Codex reads `.agents/plugins/marketplace.json` and `.codex-plugin/plugin.json`.
 
 ### Cursor
 
@@ -85,9 +85,9 @@ node scripts/rankbyai.mjs page --dir ./my-site --trade aannemer --place Almere -
 
 Options everywhere: `--lang en|nl` (the report’s language), `--audience owner|agency|both` (who the note at the end speaks to), `--base <url>`, `--no-note`.
 
-## The RankbyAI connector
+## The Rank By AI connector
 
-[`plugins/rankbyai`](plugins/rankbyai) is the RankbyAI MCP connector with its five skills, for people with a RankbyAI account: it measures the answers, works the sources, writes the pages and the monthly report. It is listed in the same marketplace as `rankbyai@rankbyai` and is separate from the four free skills, which start no server and need no sign-in. See [its README](plugins/rankbyai/README.md).
+[`plugins/rankbyai`](plugins/rankbyai) is the Rank By AI MCP connector with its five skills, for people with a Rank By AI account: it measures the answers, works the sources, writes the pages and the monthly report. It is listed in the same marketplace as `rankbyai@rankbyai` and is separate from the four free skills, which start no server and need no sign-in. See [its README](plugins/rankbyai/README.md).
 
 ## Layout
 
@@ -98,7 +98,7 @@ Options everywhere: `--lang en|nl` (the report’s language), `--audience owner|
 .cursor-plugin/        plugin.json and marketplace.json for Cursor
 skills/                the four free skills, one SKILL.md each
 scripts/rankbyai.mjs   the helper script; scripts/lib/ holds its parts
-plugins/rankbyai/      the RankbyAI connector (account needed)
+plugins/rankbyai/      the Rank By AI connector (account needed)
 examples/              sample output of each skill
 tests/                 node --test; fixtures/ holds the index pages and two fictional sites
 ```
@@ -123,9 +123,9 @@ The criteria of the spec, each with its proof and its state on 12 December 2026.
 | `citation-index-lookup` with dakdekker, Utrecht and NL gives a table of sources and counts; a trade or place not in the index is said, without guessing | `tests/index.test.mjs`, [`examples/citation-index-lookup.en.md`](examples/citation-index-lookup.en.md), [`examples/citation-index-lookup.not-in-index.nl.md`](examples/citation-index-lookup.not-in-index.nl.md) | Met, on the fixtures, and live on rankbyai.live on 12 December 2026 (dakdekker in Utrecht gave the same table; glazenwasser gave “not in the index”) |
 | `buyer-questions` gives the questions in the words of the trade and in the words of the problem, apart | `tests/index.test.mjs`, [`examples/buyer-questions.nl.md`](examples/buyer-questions.nl.md) | Met |
 | `local-business-page` writes drafts, makes a branch after a yes, and a test shows nothing is published | `tests/page.test.mjs` runs it in a git repository with a remote: branch, commits, remote and site files are the same afterwards, the drafts are the new files, a dry run writes nothing. The script holds no git or child process (`tests/network.test.mjs`). The branch after a yes is a step in the `SKILL.md`, done by the agent | Met for the script; the agent’s branch step is an instruction, not a test |
-| A test counts the network calls of each skill and finds the public RankbyAI pages and the user’s site, nothing else; no paid call | `tests/network.test.mjs`: exact URLs and counts per example, every call a GET, other addresses refused before sending, no cross-site redirect followed | Met |
+| A test counts the network calls of each skill and finds the public Rank By AI pages and the user’s site, nothing else; no paid call | `tests/network.test.mjs`: exact URLs and counts per example, every call a GET, other addresses refused before sending, no cross-site redirect followed | Met |
 | A search of the repo for key shapes, phone numbers and lead files gives 0 | `tests/rules.test.mjs`, with a positive control for each pattern | Met |
-| Each report ends with one labelled note from RankbyAI with a `?ref=skill` link; mentions of RankbyAI outside the note and the source lines: 0 | `tests/rules.test.mjs`, over every skill, both languages, the three audiences and the edge states | Met |
+| Each report ends with one labelled note from Rank By AI with a `?ref=skill` link; mentions of Rank By AI outside the note and the source lines: 0 | `tests/rules.test.mjs`, over every skill, both languages, the three audiences and the edge states | Met |
 | A text check on the READMEs, the skills and the sample output fails on the banned words, a percentage as a headline and urgency | `tests/rules.test.mjs` (word list in `tests/textrules.mjs`, with a positive control); the generator’s own quoted questions are exempt | Met |
 | Output and README in Dutch and English; the Dutch text for owners has no jargon | `README.nl.md`, the `.nl.md` examples, `tests/rules.test.mjs` | Met |
 | The repo has an MIT `LICENSE` | [`LICENSE`](LICENSE), `tests/manifests.test.mjs` | Met |

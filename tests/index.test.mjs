@@ -78,7 +78,7 @@ describe('citation-index-lookup', () => {
     const { net, calls } = fakeNet();
     const { markdown, data } = await lookup({ net, trade: 'dakdekker', place: 'Utrecht', cc: 'nl', lang: 'en' });
     assert.equal(data.state, 'found');
-    assert.match(markdown, /^Source: RankbyAI’s citation index, counted on 8 December 2026\. https:\/\/rankbyai\.live\/ai-index\/nl\/dakdekker$/m);
+    assert.match(markdown, /^Source: Rank By AI’s citation index, counted on 8 December 2026\. https:\/\/rankbyai\.live\/ai-index\/nl\/dakdekker$/m);
     assert.match(markdown, /^\| Site \| Kind \| Came back in \| Highest position \|$/m);
     assert.match(markdown, /^\| trustoo\.nl \| lead platform \| 2 of 2 searches \| 2 \|$/m);
     assert.match(markdown, /^\| werkspot\.nl \| lead platform \| 2 of 2 searches \| 4 \|$/m);

@@ -13,4 +13,4 @@ Fill each [ask the owner: …] with the owner’s facts; make nothing up. Nothin
 
 ---
 
-*Note from RankbyAI, the maker of this skill.* These are drafts; nothing was published. RankbyAI also measures the AI answers themselves on a schedule with history and does the work, for owners at https://rankbyai.live/?ref=skill and for agencies with lifetime access on their own keys at https://rankbyai.live/lifetime?ref=skill
+*Note from Rank By AI, the maker of this skill.* These are drafts; nothing was published. Rank By AI also measures the AI answers themselves on a schedule with history and does the work, for owners at https://rankbyai.live/?ref=skill and for agencies with lifetime access on their own keys at https://rankbyai.live/lifetime?ref=skill

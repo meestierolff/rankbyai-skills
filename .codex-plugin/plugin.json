@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "Four free skills for a local business and AI answers, with no account and no key: where answers look for a trade in a place (counts from a public citation index, with its date), a check of the site, the questions buyers ask, and page drafts.",
   "author": {
-    "name": "RankbyAI",
+    "name": "Rank By AI",
     "url": "https://rankbyai.live"
   },
   "homepage": "https://github.com/meestierolff/rankbyai-skills",
@@ -19,10 +19,10 @@
   ],
   "skills": "./skills/",
   "interface": {
-    "displayName": "RankbyAI skills",
+    "displayName": "Rank By AI skills",
     "shortDescription": "Free local AI visibility checks, no key",
     "longDescription": "Four skills that need no account and no key. See which directories, review sites and platforms come back for a trade in a town, as counts from a public citation index with its date. Check a business site for what AI answers and search lean on. Get the questions buyers ask, in the words of the trade and of the problem. Write page drafts into a folder, with nothing published. AI answers vary from one time to the next: the results are counts from a date, never a promise of a place.",
-    "developerName": "RankbyAI",
+    "developerName": "Rank By AI",
     "category": "Productivity",
     "capabilities": [
       "Citation index lookup",

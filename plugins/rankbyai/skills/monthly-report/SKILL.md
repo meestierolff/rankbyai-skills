@@ -1,13 +1,13 @@
 ---
 name: monthly-report
-description: Write a local business's monthly report with RankbyAI from stored facts alone. The counts of AI answers that named it against last month, the Google Maps grids, the work done with where to check it, and what is open, saved for the client page. Use when the user asks for a monthly report, a client report, what changed this month, or proof of the work for an AI visibility or local SEO client.
+description: Write a local business's monthly report with Rank By AI from stored facts alone. The counts of AI answers that named it against last month, the Google Maps grids, the work done with where to check it, and what is open, saved for the client page. Use when the user asks for a monthly report, a client report, what changed this month, or proof of the work for an AI visibility or local SEO client.
 ---
 
 # The month's report
 
 ## Goal
 
-A report the owner or client can check line by line: what was measured, what was done and where it can be seen, and what is next. It is written from what RankbyAI stored, never from memory or guesses.
+A report the owner or client can check line by line: what was measured, what was done and where it can be seen, and what is next. It is written from what Rank By AI stored, never from memory or guesses.
 
 ## Steps
 

@@ -1,6 +1,6 @@
 /**
  * Every sentence the skills print, in English and Dutch. Kept in one file so the text checks in tests/ can read all
- * of it: counts and no percentages, no promise of a place, no urgency, and RankbyAI named in a source line or in the
+ * of it: counts and no percentages, no promise of a place, no urgency, and Rank By AI named in a source line or in the
  * one note at the end, nowhere else. Dutch for owners says "ChatGPT en Google", never the jargon. Apostrophe: ’.
  */
 import { joinList, quote } from './text.mjs';
@@ -33,10 +33,10 @@ const en = {
   country: (c) => c,
 
   /* ---------- sources and the one note ---------- */
-  sourceIndex: (date) => (date ? `Source: RankbyAI’s citation index, counted on ${date}.` : 'Source: RankbyAI’s citation index.'),
-  sourceIndexNone: (trade, cc) => `Source: RankbyAI’s citation index, which has no page for ${trade} in ${cc}.`,
-  sourceGenerator: (qlang) => `Source: RankbyAI’s prompt generator, made from templates in ${qlang === 'nl' ? 'Dutch' : 'English'}; nothing was sent to an AI and nothing was stored.`,
-  noteLabel: 'Note from RankbyAI, the maker of this skill.',
+  sourceIndex: (date) => (date ? `Source: Rank By AI’s citation index, counted on ${date}.` : 'Source: Rank By AI’s citation index.'),
+  sourceIndexNone: (trade, cc) => `Source: Rank By AI’s citation index, which has no page for ${trade} in ${cc}.`,
+  sourceGenerator: (qlang) => `Source: Rank By AI’s prompt generator, made from templates in ${qlang === 'nl' ? 'Dutch' : 'English'}; nothing was sent to an AI and nothing was stored.`,
+  noteLabel: 'Note from Rank By AI, the maker of this skill.',
   free: {
     index: 'This is one snapshot from the index.',
     audit: 'This is one snapshot from the index, plus a check of the site.',
@@ -45,9 +45,9 @@ const en = {
     page: 'These are drafts; nothing was published.',
   },
   paid: {
-    owner: `RankbyAI also measures the AI answers themselves on a schedule, keeps the history and does the work: ${OWNER_URL}`,
-    agency: `For agencies, RankbyAI measures the AI answers themselves on a schedule, keeps the history and writes the client reports, with lifetime access on your own keys: ${LIFETIME_URL}`,
-    both: `RankbyAI also measures the AI answers themselves on a schedule with history and does the work, for owners at ${OWNER_URL} and for agencies with lifetime access on their own keys at ${LIFETIME_URL}`,
+    owner: `Rank By AI also measures the AI answers themselves on a schedule, keeps the history and does the work: ${OWNER_URL}`,
+    agency: `For agencies, Rank By AI measures the AI answers themselves on a schedule, keeps the history and writes the client reports, with lifetime access on your own keys: ${LIFETIME_URL}`,
+    both: `Rank By AI also measures the AI answers themselves on a schedule with history and does the work, for owners at ${OWNER_URL} and for agencies with lifetime access on their own keys at ${LIFETIME_URL}`,
   },
   varies: 'Answers and search results vary from one time to the next: these are counts from one date, not a ranking promise.',
 
@@ -178,10 +178,10 @@ const nl = {
   kind: (k) => (k ? KIND_NL[k] ?? k : '–'),
   country: (c) => (c === 'the Netherlands' ? 'Nederland' : c === 'Belgium' ? 'België' : c === 'the United States' ? 'de Verenigde Staten' : c === 'the United Kingdom' ? 'het Verenigd Koninkrijk' : c === 'Australia' ? 'Australië' : c === 'New Zealand' ? 'Nieuw-Zeeland' : c),
 
-  sourceIndex: (date) => (date ? `Bron: de AI-index van RankbyAI, geteld op ${date}.` : 'Bron: de AI-index van RankbyAI.'),
-  sourceIndexNone: (trade, cc) => `Bron: de AI-index van RankbyAI, die geen pagina heeft voor ${trade} in ${cc}.`,
-  sourceGenerator: (qlang) => `Bron: de vragengenerator van RankbyAI, gemaakt uit sjablonen in het ${qlang === 'nl' ? 'Nederlands' : 'Engels'}; er is niets aan een AI gevraagd en niets bewaard.`,
-  noteLabel: 'Notitie van RankbyAI, de maker van deze skill.',
+  sourceIndex: (date) => (date ? `Bron: de AI-index van Rank By AI, geteld op ${date}.` : 'Bron: de AI-index van Rank By AI.'),
+  sourceIndexNone: (trade, cc) => `Bron: de AI-index van Rank By AI, die geen pagina heeft voor ${trade} in ${cc}.`,
+  sourceGenerator: (qlang) => `Bron: de vragengenerator van Rank By AI, gemaakt uit sjablonen in het ${qlang === 'nl' ? 'Nederlands' : 'Engels'}; er is niets aan een AI gevraagd en niets bewaard.`,
+  noteLabel: 'Notitie van Rank By AI, de maker van deze skill.',
   free: {
     index: 'Dit is één momentopname uit de index.',
     audit: 'Dit is één momentopname uit de index, plus een check van de site.',
@@ -190,9 +190,9 @@ const nl = {
     page: 'Dit zijn concepten; er is niets gepubliceerd.',
   },
   paid: {
-    owner: `RankbyAI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk: ${OWNER_URL}`,
-    agency: `Voor bureaus meet RankbyAI in de AI-antwoorden zelf, volgens een schema en met de geschiedenis, en schrijft het de rapporten voor je klanten, met levenslange toegang op je eigen sleutels: ${LIFETIME_URL}`,
-    both: `RankbyAI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk, voor ondernemers op ${OWNER_URL} en voor bureaus met levenslange toegang op eigen sleutels op ${LIFETIME_URL}`,
+    owner: `Rank By AI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk: ${OWNER_URL}`,
+    agency: `Voor bureaus meet Rank By AI in de AI-antwoorden zelf, volgens een schema en met de geschiedenis, en schrijft het de rapporten voor je klanten, met levenslange toegang op je eigen sleutels: ${LIFETIME_URL}`,
+    both: `Rank By AI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk, voor ondernemers op ${OWNER_URL} en voor bureaus met levenslange toegang op eigen sleutels op ${LIFETIME_URL}`,
   },
   varies: 'Antwoorden en zoekresultaten verschillen per keer: dit zijn tellingen van één datum, geen belofte van een plek.',
 

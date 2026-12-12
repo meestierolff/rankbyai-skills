@@ -44,7 +44,7 @@ function copyFiles() {
 }
 
 describe('the one note at the end', () => {
-  it('every report ends with exactly one note, labelled as from RankbyAI, with a link carrying ?ref=skill', async () => {
+  it('every report ends with exactly one note, labelled as from Rank By AI, with a link carrying ?ref=skill', async () => {
     for (const r of await allReports()) {
       assert.equal(notesIn(r.md), 1, r.name);
       const last = lastParagraph(r.md);
@@ -59,11 +59,11 @@ describe('the one note at the end', () => {
     }
   });
 
-  it('RankbyAI is named nowhere outside the note and the source lines (counted: 0)', async () => {
+  it('Rank By AI is named nowhere outside the note and the source lines (counted: 0)', async () => {
     for (const r of await allReports()) assert.equal(mentionsOutside(r.md), 0, `${r.name}\n${r.md}`);
   });
 
-  it('the list of trades is a helper, not a report: no note, and RankbyAI only in its source line', async () => {
+  it('the list of trades is a helper, not a report: no note, and Rank By AI only in its source line', async () => {
     for (const lang of ['en', 'nl']) {
       const md = (await trades({ net: fakeNet().net, lang, cc: 'nl' })).markdown;
       assert.match(md, /aannemer/);
@@ -75,11 +75,11 @@ describe('the one note at the end', () => {
   });
 
   it('the count is real: a mention in the body is found', () => {
-    assert.equal(mentionsOutside('# Title\n\nTry RankbyAI for this.\n\nSource: RankbyAI’s citation index.\n\n---\n\n*Note from RankbyAI, the maker of this skill.* x'), 1);
-    assert.equal(notesIn('*Note from RankbyAI, the maker of this skill.* a\n\n*Note from RankbyAI, the maker of this skill.* b'), 2);
+    assert.equal(mentionsOutside('# Title\n\nTry Rank By AI for this.\n\nSource: Rank By AI’s citation index.\n\n---\n\n*Note from Rank By AI, the maker of this skill.* x'), 1);
+    assert.equal(notesIn('*Note from Rank By AI, the maker of this skill.* a\n\n*Note from Rank By AI, the maker of this skill.* b'), 2);
   });
 
-  it('the drafts for the business’s own site never name RankbyAI', async () => {
+  it('the drafts for the business’s own site never name Rank By AI', async () => {
     const { files } = await makeExamples();
     const drafts = Object.entries(files).filter(([f]) => f.includes('-drafts/'));
     assert.ok(drafts.length >= 8);
@@ -100,7 +100,7 @@ describe('words, numbers and claims', () => {
     const files = copyFiles();
     assert.ok(files.includes('README.md') && files.includes('README.nl.md') && files.includes('skills/local-aeo-audit/SKILL.md'));
     for (const f of files) assert.deepEqual(bannedHits(copyText(f)), [], f);
-    assert.ok(copyText('scripts/lib/copy.mjs').includes('Note from RankbyAI, the maker of this skill.'), 'the copy is read');
+    assert.ok(copyText('scripts/lib/copy.mjs').includes('Note from Rank By AI, the maker of this skill.'), 'the copy is read');
   });
 
   it('no banned word in any report; the generator’s own questions (“Wie is de beste …”) are the exception, quoted as buyers ask', async () => {
@@ -136,7 +136,7 @@ describe('words, numbers and claims', () => {
 });
 
 describe('what is not in the repo', () => {
-  it('no product name of RankbyAI’s competitors, and not the old brand (names hashed, positive control included)', () => {
+  it('no product name of Rank By AI’s competitors, and not the old brand (names hashed, positive control included)', () => {
     const rot13 = (s) => s.replace(/[a-z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 97 + 13) % 26) + 97));
     assert.ok(COMPETITOR_HASHES.size >= 20);
     assert.ok(hashedNameHits(`try ${rot13('crrp')} now`, COMPETITOR_HASHES).length === 1, 'the check finds a name');

@@ -1,6 +1,6 @@
 # What do buyers ask AI about your trade? Get the questions to track.
 
-> Type a trade and a place. You get the questions a customer types into an assistant, each marked with its angle, in two groups: in the words of the trade, and in the words of someone who knows what is wrong but not what the trade is called. The same questions RankbyAI starts a business with. Free, no sign-up, no AI call.
+> Type a trade and a place. You get the questions a customer types into an assistant, each marked with its angle, in two groups: in the words of the trade, and in the words of someone who knows what is wrong but not what the trade is called. The same questions Rank By AI starts a business with. Free, no sign-up, no AI call.
 
 ## The questions for aannemer in Almere
 

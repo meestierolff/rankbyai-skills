@@ -126,7 +126,7 @@ describe('local-aeo-audit', () => {
   it('on aannemer in Almere: the sources as “x of y searches” with the index date, the site checks as yes/no with the reason, fixes with a count and a date', async () => {
     const { net } = fakeNet();
     const { markdown } = await audit({ net, site: ALMERE_SITE, trade: 'aannemer', place: 'Almere', cc: 'nl', lang: 'en', now: NOW });
-    assert.match(markdown, /^Source: RankbyAI’s citation index, counted on 8 December 2026\./m);
+    assert.match(markdown, /^Source: Rank By AI’s citation index, counted on 8 December 2026\./m);
     assert.match(markdown, /^\| werkspot\.nl \| lead platform \| 2 of 2 searches \| 1 \|$/m);
     assert.match(markdown, /In Almere the index ran 2 Google searches for aannemer, on 5 December 2026\./);
     const checks = markdown.split('\n').filter((l) => l.startsWith('- **'));

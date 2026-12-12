@@ -4,7 +4,7 @@ Gelezen op 12 december 2026. Antwoorden en zoekresultaten verschillen per keer: 
 
 ## Waar antwoorden kijken in Almere
 
-Bron: de AI-index van RankbyAI, geteld op 8 december 2026. https://rankbyai.live/ai-index/nl/aannemer
+Bron: de AI-index van Rank By AI, geteld op 8 december 2026. https://rankbyai.live/ai-index/nl/aannemer
 
 In Almere deed de index 2 zoekopdrachten in Google naar aannemer, op 5 december 2026. Deze sites kwamen terug:
 
@@ -38,4 +38,4 @@ De eigen sites van bedrijven in deze zoekopdrachten: 10. De index telt ze en noe
 
 ---
 
-*Notitie van RankbyAI, de maker van deze skill.* Dit is één momentopname uit de index, plus een check van de site. RankbyAI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk: https://rankbyai.live/?ref=skill
+*Notitie van Rank By AI, de maker van deze skill.* Dit is één momentopname uit de index, plus een check van de site. Rank By AI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk: https://rankbyai.live/?ref=skill

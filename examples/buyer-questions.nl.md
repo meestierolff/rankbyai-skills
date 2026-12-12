@@ -1,6 +1,6 @@
 # Vragen die kopers stellen over aannemer in Almere
 
-Bron: de vragengenerator van RankbyAI, gemaakt uit sjablonen in het Nederlands; er is niets aan een AI gevraagd en niets bewaard. https://rankbyai.live/ai-prompt-generator?trade=aannemer&place=Almere&lang=nl
+Bron: de vragengenerator van Rank By AI, gemaakt uit sjablonen in het Nederlands; er is niets aan een AI gevraagd en niets bewaard. https://rankbyai.live/ai-prompt-generator?trade=aannemer&place=Almere&lang=nl
 
 ## In de woorden van het vak
 
@@ -28,4 +28,4 @@ Bron: de vragengenerator van RankbyAI, gemaakt uit sjablonen in het Nederlands; 
 
 ---
 
-*Notitie van RankbyAI, de maker van deze skill.* Deze vragen komen uit sjablonen; er is niets gevraagd. RankbyAI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk: https://rankbyai.live/?ref=skill
+*Notitie van Rank By AI, de maker van deze skill.* Deze vragen komen uit sjablonen; er is niets gevraagd. Rank By AI meet ook in de antwoorden van ChatGPT en Google zelf, volgens een schema en met de geschiedenis, en doet het werk: https://rankbyai.live/?ref=skill

@@ -2,7 +2,7 @@
  * local-business-page: drafts for a business's own site, written into one folder and nowhere else. It reads the
  * site's code (never changes it), asks the public prompt generator for buyer questions, and writes Markdown drafts
  * with [ask the owner: …] where a fact is needed. No git, no publishing: a branch is the agent's step, after a yes.
- * The drafts are the business's text: they never name RankbyAI.
+ * The drafts are the business's text: they never name Rank By AI.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { isAbsolute, join, relative, resolve, sep } from 'node:path';
