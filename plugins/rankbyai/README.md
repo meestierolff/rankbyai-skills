@@ -1,0 +1,117 @@
+# RankbyAI plugin
+
+Connects your AI assistant to [RankbyAI](https://rankbyai.live), where the work of getting a local business named by ChatGPT, Perplexity and Gemini and found on Google is planned, written, proven and measured.
+
+The folder holds:
+
+- `.mcp.json`: the RankbyAI MCP server, `https://rankbyai.live/api/mcp` (remote, Streamable HTTP). The day you connect it, your client opens a RankbyAI sign-in (OAuth 2.1 with PKCE) and you approve it for your workspace. The plugin stores no keys.
+- Five skills, each a folder with a `SKILL.md`:
+  - `rankbyai-setup`: add a business, its profile and its buyer questions, see the sites AI answers lean on in its town, and get the starting work list.
+  - `ai-visibility-audit`: where the business is named and where it is not, why, and the few changes most likely to help.
+  - `local-sources`: get onto the directories, lists, review sites and forums the answers cite, and record the proof.
+  - `daily-article`: the day's page for a search the site nearly wins, as a draft in the business's own website system.
+  - `monthly-report`: the month's report from stored counts and the work done, for the client page.
+- `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`: the manifests for Claude Code, Codex and Cursor.
+
+## What is sent where
+
+Your assistant sends tool calls (business names, towns, questions, drafts, ids) to `https://rankbyai.live/api/mcp` over HTTPS, signed with the token from your sign-in or your API key. RankbyAI asks the AI assistants and Google Maps through their official APIs, on its own engine or on your own API keys. Tools that cost money, or use one of the month's measurements, say what they would do and start after you confirm. RankbyAI publishes nothing by itself: a page goes to your website system as a draft unless you let agents publish. See the [privacy policy](https://rankbyai.live/privacy) and the [terms](https://rankbyai.live/terms).
+
+## Install
+
+You need a RankbyAI account: [rankbyai.live](https://rankbyai.live). Instead of signing in, a client can send an API key from the app (Account, API keys) in the `Authorization` header.
+
+### Claude Code
+
+In a session:
+
+```
+/plugin marketplace add meestierolff/rankbyai-skills
+/plugin install rankbyai@rankbyai
+```
+
+Or from the shell: `claude plugin marketplace add meestierolff/rankbyai-skills`, then `claude plugin install rankbyai@rankbyai`.
+
+The server alone, without the skills:
+
+```
+claude mcp add --transport http rankbyai https://rankbyai.live/api/mcp
+```
+
+### Codex
+
+```
+codex plugin marketplace add meestierolff/rankbyai-skills
+```
+
+Then install RankbyAI from the plugin list. The server alone goes in `~/.codex/config.toml`:
+
+```toml
+[mcp_servers.rankbyai]
+url = "https://rankbyai.live/api/mcp"
+```
+
+Sign in with `codex mcp login rankbyai`. To use the skills without the plugin, copy the folders under `skills/` to `~/.agents/skills/`.
+
+### Cursor
+
+Add the server to `.cursor/mcp.json` in a project, or `~/.cursor/mcp.json` for every project:
+
+```json
+{
+  "mcpServers": {
+    "rankbyai": {
+      "url": "https://rankbyai.live/api/mcp"
+    }
+  }
+}
+```
+
+Copy the folders under `skills/` to `.cursor/skills/` in the project. Skills work in Cursor's agent mode.
+
+### Claude (claude.ai and the desktop app)
+
+In Claude's settings, under Connectors, add a custom connector named RankbyAI with the address `https://rankbyai.live/api/mcp`, and sign in when Claude asks. The skills can be uploaded under Capabilities, Skills, one folder each as a zip.
+
+### ChatGPT
+
+Search the apps in ChatGPT for RankbyAI and connect it. In developer mode you can add `https://rankbyai.live/api/mcp` yourself as an app with OAuth.
+
+### Grok (the xAI API)
+
+The xAI Responses API calls remote MCP servers as a tool. Send your RankbyAI API key as `authorization`:
+
+```json
+{
+  "model": "grok-4.7",
+  "input": [{ "role": "user", "content": "Which of my businesses are not named for their buyer questions?" }],
+  "tools": [{
+    "type": "mcp",
+    "server_url": "https://rankbyai.live/api/mcp",
+    "server_label": "rankbyai",
+    "authorization": "YOUR_RANKBYAI_API_KEY"
+  }]
+}
+```
+
+Post it to `https://api.x.ai/v1/responses` with your xAI key. `allowed_tools` limits the tools Grok sees; without it, it sees them all.
+
+### Any other MCP client
+
+Add `https://rankbyai.live/api/mcp` as a remote server (Streamable HTTP). The client finds the sign-in at `https://rankbyai.live/.well-known/oauth-protected-resource/api/mcp`.
+
+## Try it
+
+- "Set up my business in RankbyAI and show me the sites AI answers lean on in my town."
+- "Which buyer questions is my business not named for, and who is named instead?"
+- "Write today's page from my work queue."
+- "Draft this month's report for my client."
+
+## Links
+
+- [How the MCP server works](https://rankbyai.live/mcp)
+- [Privacy policy](https://rankbyai.live/privacy)
+- [Terms](https://rankbyai.live/terms)
+- [Contact](https://rankbyai.live/contact)
+
+This plugin folder is licensed under the MIT License; see [LICENSE](LICENSE).

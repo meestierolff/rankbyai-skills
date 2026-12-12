@@ -1,0 +1,20 @@
+{
+  "name": "rankbyai-skills",
+  "version": "1.0.0",
+  "description": "Four free skills for a local business and AI answers, with no account and no key: where answers look for a trade in a place (counts from a public citation index, with its date), a check of the site, the questions buyers ask, and page drafts.",
+  "author": {
+    "name": "RankbyAI"
+  },
+  "homepage": "https://github.com/meestierolff/rankbyai-skills",
+  "repository": "https://github.com/meestierolff/rankbyai-skills",
+  "license": "MIT",
+  "keywords": [
+    "local-seo",
+    "ai-visibility",
+    "aeo",
+    "geo",
+    "citations",
+    "tradespeople"
+  ],
+  "logo": "assets/logo.png"
+}

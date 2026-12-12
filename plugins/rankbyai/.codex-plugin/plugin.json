@@ -1,0 +1,45 @@
+{
+  "name": "rankbyai",
+  "version": "2.0.0",
+  "description": "Get a local business named by ChatGPT, Perplexity and Gemini and found on Google: measure the answers, see which sites they lean on, write the pages and listings, and report the counts each month.",
+  "author": {
+    "name": "RankbyAI",
+    "url": "https://rankbyai.live"
+  },
+  "homepage": "https://rankbyai.live",
+  "repository": "https://github.com/meestierolff/rankbyai-skills",
+  "license": "MIT",
+  "keywords": [
+    "rankbyai",
+    "local-seo",
+    "ai-visibility",
+    "aeo",
+    "google-maps"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "RankbyAI",
+    "shortDescription": "Local AI and Maps visibility",
+    "longDescription": "RankbyAI plans, writes, proves and measures the work that gets a local business named by AI assistants and found on Google. Measure in how many answers the business is named, see which directories, lists and reviews those answers lean on, write pages and listing texts as drafts for the owner, and draft the month's report from stored counts. Anything that costs money shows its price and starts after you say yes. AI answers vary from one run to the next: the results are counts from a date, never a promise of a place.",
+    "developerName": "RankbyAI",
+    "category": "Productivity",
+    "capabilities": [
+      "AI visibility measurement",
+      "Google Maps grids",
+      "Citation sources",
+      "Monthly reports"
+    ],
+    "websiteURL": "https://rankbyai.live",
+    "supportURL": "https://rankbyai.live/contact",
+    "privacyPolicyURL": "https://rankbyai.live/privacy",
+    "termsOfServiceURL": "https://rankbyai.live/terms",
+    "defaultPrompt": [
+      "Set up my business in RankbyAI and show me the sites AI answers lean on in my town.",
+      "Which buyer questions is my business not named for, and who is named instead?",
+      "Draft this month's report for my business."
+    ],
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}
