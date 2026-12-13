@@ -17,6 +17,10 @@ The folder holds:
 
 Your assistant sends tool calls (business names, towns, questions, drafts, ids) to `https://rankbyai.live/api/mcp` over HTTPS, signed with the token from your sign-in or your API key. Rank By AI asks the AI assistants and Google Maps through their official APIs, on its own engine or on your own API keys. Tools that cost money, or use one of the month's measurements, say what they would do and start after you confirm. Rank By AI publishes nothing by itself: a page goes to your website system as a draft unless you let agents publish. See the [privacy policy](https://rankbyai.live/privacy) and the [terms](https://rankbyai.live/terms).
 
+### Other AI models
+
+Some of what you get back is written by other AI models, not by Rank By AI. A measurement passes your buyer questions to ChatGPT (run by OpenAI), Gemini (Google) and Perplexity (Perplexity AI), and, when you choose them, Google's AI Overviews and AI Mode (Google) and Claude (Anthropic), through DataForSEO or your own API keys, and returns their answers to you as data. Page drafts, reply drafts and summaries are written by Anthropic's Claude models (Claude Haiku 5.5) through Vercel's AI Gateway, or by your own Anthropic or OpenAI key when you add one.
+
 ## Install
 
 You need a Rank By AI account: [rankbyai.live](https://rankbyai.live). Instead of signing in, a client can send an API key from the app (Account, API keys) in the `Authorization` header.
