@@ -4,8 +4,6 @@ Four free skills for getting a local business named in AI answers and found in l
 
 [Nederlands](README.nl.md)
 
-> `rankbyai-skills` is a working name. The repository is not public yet; the name and the account it lives under are the owner’s call.
-
 ## The four skills
 
 | Skill | You give it | What it does | You get |
@@ -118,7 +116,7 @@ The criteria of the spec, each with its proof and its state on 12 December 2026.
 
 | Criterion | Proof | State |
 |---|---|---|
-| `/plugin marketplace add <account>/rankbyai-skills` and `/plugin install rankbyai-skills@rankbyai` work in a clean Claude Code and the four skills appear; the README gives the install for Codex and Cursor, tried once per client | `claude plugin validate --strict` passes on the root, the marketplace and `plugins/rankbyai`, and lists the four skills. From this local folder, with a fresh, separate config: `claude plugin marketplace add` and `claude plugin install rankbyai-skills@rankbyai` installed it, and `codex plugin marketplace add` and `codex plugin add rankbyai-skills@rankbyai` installed it. `tests/manifests.test.mjs` checks the three clients’ manifests | Needs the public repo: the install from GitHub, and one try in Codex and in Cursor with a session, are listed below |
+| `/plugin marketplace add meestierolff/rankbyai-skills` and `/plugin install rankbyai-skills@rankbyai` work in a clean Claude Code and the four skills appear; the README gives the install for Codex and Cursor, tried once per client | `claude plugin validate --strict` passes on the root, the marketplace and `plugins/rankbyai`, and lists the four skills. From this local folder, with a fresh, separate config: `claude plugin marketplace add` and `claude plugin install rankbyai-skills@rankbyai` installed it, and `codex plugin marketplace add` and `codex plugin add rankbyai-skills@rankbyai` installed it. `tests/manifests.test.mjs` checks the three clients’ manifests | Met for Claude Code and Codex: installed from GitHub (meestierolff/rankbyai-skills, public since 12 December 2026) in fresh config folders. One try in Cursor waits on the owner |
 | `local-aeo-audit` on aannemer in Almere gives the sources as “x of y searches” with the index date, and the site checks as yes or no with the reason | `tests/sitecheck.test.mjs` (local-aeo-audit), [`examples/local-aeo-audit.en.md`](examples/local-aeo-audit.en.md), [`examples/local-aeo-audit.nl.md`](examples/local-aeo-audit.nl.md) | Met, on the index pages in `tests/fixtures/`. Live on 12 December 2026 the site check ran on rankbyai.live itself |
 | `citation-index-lookup` with dakdekker, Utrecht and NL gives a table of sources and counts; a trade or place not in the index is said, without guessing | `tests/index.test.mjs`, [`examples/citation-index-lookup.en.md`](examples/citation-index-lookup.en.md), [`examples/citation-index-lookup.not-in-index.nl.md`](examples/citation-index-lookup.not-in-index.nl.md) | Met, on the fixtures, and live on rankbyai.live on 12 December 2026 (dakdekker in Utrecht gave the same table; glazenwasser gave “not in the index”) |
 | `buyer-questions` gives the questions in the words of the trade and in the words of the problem, apart | `tests/index.test.mjs`, [`examples/buyer-questions.nl.md`](examples/buyer-questions.nl.md) | Met |
@@ -129,12 +127,10 @@ The criteria of the spec, each with its proof and its state on 12 December 2026.
 | A text check on the READMEs, the skills and the sample output fails on the banned words, a percentage as a headline and urgency | `tests/rules.test.mjs` (word list in `tests/textrules.mjs`, with a positive control); the generator’s own quoted questions are exempt | Met |
 | Output and README in Dutch and English; the Dutch text for owners has no jargon | `README.nl.md`, the `.nl.md` examples, `tests/rules.test.mjs` | Met |
 | The repo has an MIT `LICENSE` | [`LICENSE`](LICENSE), `tests/manifests.test.mjs` | Met |
-| If `skill` has to become a `ref` value in the main app: a test there keeps `?ref=skill` and its tests pass | The links carry `?ref=skill`. Counting `ref` per channel is a separate spec that is not built yet; the main app was not changed | Not met: waits on that spec |
+| If `skill` has to become a `ref` value in the main app: a test there keeps `?ref=skill` and its tests pass | The links carry `?ref=skill`; the main app keeps it with a free check, a sign-up and a payment, and counts it per channel | Met: the main app keeps `?ref=skill` since 13 December 2026, with a test for it |
 
-### What needs the owner or a public repository
+### What needs the owner
 
-- Create the GitHub repository, choose its final name and account, and make it public. Until then the install commands above do not resolve.
-- In a clean Claude Code: `/plugin marketplace add <account>/rankbyai-skills`, then `/plugin install rankbyai-skills@rankbyai`, and check that the four skills appear.
 - One try in Codex and one in Cursor, each with a session that runs a skill. Neither was run with a model here, and Cursor was not available on this machine.
 - A run on Node 18. The tests ran on Node 22.
 

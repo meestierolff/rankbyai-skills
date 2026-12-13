@@ -4,8 +4,6 @@ Vier gratis skills om een lokaal bedrijf genoemd te krijgen in de antwoorden van
 
 [English](README.md)
 
-> `rankbyai-skills` is een werknaam. De repository is nog niet openbaar; de naam en het account waaronder hij komt, kiest de eigenaar.
-
 ## De vier skills
 
 | Skill | Je geeft | Wat het doet | Je krijgt |
@@ -118,7 +116,7 @@ De criteria uit de spec, elk met het bewijs en de stand op 12 december 2026.
 
 | Criterium | Bewijs | Stand |
 |---|---|---|
-| In een schone Claude Code werken `/plugin marketplace add <account>/rankbyai-skills` en `/plugin install rankbyai-skills@rankbyai`, en verschijnen de vier skills; de README beschrijft de installatie voor Codex en Cursor, één keer per client geprobeerd | `claude plugin validate --strict` slaagt op de root, de marketplace en `plugins/rankbyai`, en noemt de vier skills. Vanuit deze lokale map, met een nieuwe, aparte configuratie: `claude plugin marketplace add` en `claude plugin install rankbyai-skills@rankbyai` installeerden hem, en `codex plugin marketplace add` en `codex plugin add rankbyai-skills@rankbyai` ook. `tests/manifests.test.mjs` controleert de manifests van de drie clients | Wacht op de openbare repo: de installatie vanaf GitHub, en één poging in Codex en in Cursor met een sessie, staan hieronder |
+| In een schone Claude Code werken `/plugin marketplace add meestierolff/rankbyai-skills` en `/plugin install rankbyai-skills@rankbyai`, en verschijnen de vier skills; de README beschrijft de installatie voor Codex en Cursor, één keer per client geprobeerd | `claude plugin validate --strict` slaagt op de root, de marketplace en `plugins/rankbyai`, en noemt de vier skills. Vanuit deze lokale map, met een nieuwe, aparte configuratie: `claude plugin marketplace add` en `claude plugin install rankbyai-skills@rankbyai` installeerden hem, en `codex plugin marketplace add` en `codex plugin add rankbyai-skills@rankbyai` ook. `tests/manifests.test.mjs` controleert de manifests van de drie clients | Gehaald voor Claude Code en Codex: vanaf GitHub geïnstalleerd (meestierolff/rankbyai-skills, openbaar sinds 12 december 2026) in nieuwe configuratiemappen. Eén poging in Cursor wacht op de eigenaar |
 | `local-aeo-audit` op aannemer in Almere geeft de bronnen als “x van y zoekopdrachten” met de datum van de index, en de sitecontroles als ja of nee met de reden | `tests/sitecheck.test.mjs` (local-aeo-audit), [`examples/local-aeo-audit.nl.md`](examples/local-aeo-audit.nl.md) | Gehaald, op de indexpagina’s in `tests/fixtures/`. Op 12 december 2026 draaide de sitecheck live op rankbyai.live zelf |
 | `citation-index-lookup` met dakdekker, Utrecht en NL geeft een tabel met bronnen en tellingen; een vak of plaats die niet in de index staat, wordt genoemd zonder te gokken | `tests/index.test.mjs`, [`examples/citation-index-lookup.nl.md`](examples/citation-index-lookup.nl.md), [`examples/citation-index-lookup.not-in-index.nl.md`](examples/citation-index-lookup.not-in-index.nl.md) | Gehaald, op de fixtures, en live op rankbyai.live op 12 december 2026 (dakdekker in Utrecht gaf dezelfde tabel; glazenwasser gaf “niet in de index”) |
 | `buyer-questions` geeft de vragen in de woorden van het vak en in de woorden van het probleem, apart | `tests/index.test.mjs`, [`examples/buyer-questions.nl.md`](examples/buyer-questions.nl.md) | Gehaald |
@@ -129,12 +127,10 @@ De criteria uit de spec, elk met het bewijs en de stand op 12 december 2026.
 | Een tekstcontrole op de README’s, de skills en de voorbeelden faalt op de verboden woorden, een percentage als kop en haast | `tests/rules.test.mjs` (de woordenlijst staat in `tests/textrules.mjs`, met een controle); de vragen van de generator zelf zijn uitgezonderd | Gehaald |
 | De uitkomst en de README bestaan in het Nederlands en het Engels; de Nederlandse tekst voor ondernemers heeft geen jargon | `README.nl.md`, de `.nl.md`-voorbeelden, `tests/rules.test.mjs` | Gehaald |
 | De repo heeft een `LICENSE` met de MIT-licentie | [`LICENSE`](LICENSE), `tests/manifests.test.mjs` | Gehaald |
-| Als `skill` een waarde voor `ref` in de hoofdapp moet worden: een test daar bewaart `?ref=skill` en de tests slagen | De links dragen `?ref=skill`. Het tellen van `ref` per kanaal is een aparte spec die nog niet gebouwd is; de hoofdapp is niet veranderd | Niet gehaald: wacht op die spec |
+| Als `skill` een waarde voor `ref` in de hoofdapp moet worden: een test daar bewaart `?ref=skill` en de tests slagen | De links dragen `?ref=skill`; de hoofdapp bewaart die bij een gratis check, een aanmelding en een betaling, en telt hem per kanaal | Gehaald: de hoofdapp bewaart `?ref=skill` sinds 13 december 2026, met een test |
 
-### Wat de eigenaar of een openbare repository nodig heeft
+### Wat de eigenaar nodig heeft
 
-- De repository op GitHub aanmaken, de definitieve naam en het account kiezen, en hem openbaar maken. Tot dan werken de installatiecommando’s hierboven niet.
-- In een schone Claude Code: `/plugin marketplace add <account>/rankbyai-skills`, dan `/plugin install rankbyai-skills@rankbyai`, en kijken of de vier skills verschijnen.
 - Eén poging in Codex en één in Cursor, elk met een sessie die een skill draait. Geen van beide is hier met een model gedraaid, en Cursor was op deze machine niet beschikbaar.
 - Een run op Node 18. De tests draaiden op Node 22.
 
