@@ -17,7 +17,7 @@
     "aeo",
     "google-maps"
   ],
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://rankbyai.live/mcp",
   "supportUrl": "https://rankbyai.live/contact",
   "privacyPolicyUrl": "https://rankbyai.live/privacy",
