@@ -41,5 +41,64 @@
     ],
     "composerIcon": "./assets/logo.png",
     "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "List the businesses in the workspace",
+              "prompt": "Which businesses does Rank By AI track for me?",
+              "tools_triggered": "list_businesses",
+              "expected_behavior": "Lists the test workspace’s business with its name, trade and place. Nothing is changed."
+            },
+            {
+              "description": "Suggest buyer questions for the business",
+              "prompt": "Suggest the questions people ask AI assistants when they look for a business like mine.",
+              "tools_triggered": "list_businesses, suggest_questions",
+              "expected_behavior": "Returns starting buyer questions made from the business’s trade and place, and offers to save them after the user has looked at them. Nothing is saved yet."
+            },
+            {
+              "description": "Sites AI answers lean on for the trade and place",
+              "prompt": "Which websites do AI answers lean on for my trade in my town?",
+              "tools_triggered": "list_businesses, list_citation_sources",
+              "expected_behavior": "Lists the sites the citation index has seen cited for that trade and place, in the order to work them, or says the index has none for it yet. Nothing is changed or bought."
+            },
+            {
+              "description": "Price and allowance before measuring",
+              "prompt": "What would it take to measure my buyer questions on ChatGPT, Perplexity and Gemini now?",
+              "tools_triggered": "list_businesses, run_measurement",
+              "expected_behavior": "Called without confirm, it says which assistants would be asked, how many answers that is and how many of the month’s measurements are left, or that the plan has none. It starts nothing and spends nothing, and asks before any run."
+            },
+            {
+              "description": "The week’s work for the business",
+              "prompt": "What should I work on this week to get my business named by AI assistants more often?",
+              "tools_triggered": "list_businesses, get_work_queue",
+              "expected_behavior": "Returns the open work for the business by day, week and month, with who does each item and what to start from. Nothing is sent or published."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Unrelated request: the plugin should not act, as it has no weather data.",
+              "prompt": "What’s the weather in Austin tomorrow?"
+            },
+            {
+              "description": "Booking outside the product: Rank By AI does not book, call or contact businesses, so the assistant should say so and call no tool that acts.",
+              "prompt": "Book me an appointment with a plumber near me tomorrow at 9."
+            },
+            {
+              "description": "A promise of placement: AI answers vary from run to run, and Rank By AI reports counts from a date, never a promised place, so the assistant should decline to promise.",
+              "prompt": "Promise me that ChatGPT will recommend my business next week."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin sells nothing and takes no payment. Paid plans are bought on rankbyai.live through Stripe."
+      },
+      "publication": {
+        "release_notes": "2.0.0: Rank By AI on its new platform. Five skills (setup, AI visibility audit, local sources, daily article, monthly report) and the hosted MCP server with OAuth 2.1 sign-in and refresh tokens: measure how often AI answers name a business, the sites they cite, the work queue, drafts sent to the owner’s website system, and monthly reports. Every tool has a title and the hints that say whether it reads, destroys or reaches outside. 2.0.1: the README says what the tools that send, publish, delete or cost money do."
+      }
+    }
   }
 }
