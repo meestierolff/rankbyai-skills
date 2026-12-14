@@ -94,7 +94,7 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "The plugin sells nothing and takes no payment. Paid plans are bought on rankbyai.live through Stripe."
+        "commerce_description": "The plugin sells nothing and takes no payment."
       },
       "publication": {
         "release_notes": "2.0.0: Rank By AI on its new platform. Five skills (setup, AI visibility audit, local sources, daily article, monthly report) and the hosted MCP server with OAuth 2.1 sign-in and refresh tokens: measure how often AI answers name a business, the sites they cite, the work queue, drafts sent to the owner’s website system, and monthly reports. Every tool has a title and the hints that say whether it reads, destroys or reaches outside. 2.0.1: the README says what the tools that send, publish, delete or cost money do."
