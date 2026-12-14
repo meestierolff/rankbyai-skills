@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "rankbyai-mcp",
+  "version": "1.0.0",
+  "description": "The Rank By AI MCP server: plan, write and measure the work of getting a local business named by ChatGPT, Gemini and Perplexity. Sign in with OAuth.",
+  "author": {
+    "name": "Rank By AI",
+    "url": "https://rankbyai.live"
+  },
+  "homepage": "https://rankbyai.live/mcp",
+  "repository": "https://github.com/meestierolff/rankbyai-skills",
+  "license": "MIT",
+  "keywords": ["local-seo", "ai-visibility", "mcp", "citations"]
+}
