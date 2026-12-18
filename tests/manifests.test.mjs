@@ -142,6 +142,19 @@ describe('the skills', () => {
     for (const f of ['LICENSE', 'README.md', 'assets/logo.png']) assert.ok(existsSync(join(dir, f)), f);
   });
 
+  it('the logo on a full plate (for marketplaces that ask for a square logo with no transparent corners) is square and opaque', () => {
+    for (const [file, size] of [['assets/logo-plate-512.png', 512], ['assets/logo-plate-1024.png', 1024]]) {
+      const png = readFileSync(join(ROOT, file));
+      assert.equal(png.subarray(1, 4).toString('latin1'), 'PNG', file);
+      assert.equal(png.readUInt32BE(16), size, `${file} width`);
+      assert.equal(png.readUInt32BE(20), size, `${file} height`);
+      assert.equal(png[25], 2, `${file} is RGB with no alpha channel`);
+    }
+    const svg = readFileSync(join(ROOT, 'assets/logo-plate.svg'), 'utf8');
+    assert.match(svg, /<rect width="256" height="256" fill="#000"\/>/);
+    assert.doesNotMatch(svg, /rx=/);
+  });
+
   it('the repo has the MIT licence', () => {
     const l = readFileSync(join(ROOT, 'LICENSE'), 'utf8');
     assert.match(l, /^MIT License/);
