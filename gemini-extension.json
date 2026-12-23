@@ -1,6 +1,6 @@
 {
   "name": "rankbyai",
-  "version": "2.0.0",
+  "version": "2.2.0",
   "description": "Plan, prove and measure the work of getting a local business named by AI assistants.",
   "mcpServers": {
     "rankbyai": {

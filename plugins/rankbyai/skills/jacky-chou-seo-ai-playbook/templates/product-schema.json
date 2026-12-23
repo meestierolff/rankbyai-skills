@@ -1,0 +1,20 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "[Product name as on the page]",
+  "sku": "[SKU]",
+  "brand": { "@type": "Brand", "name": "[Brand]" },
+  "description": "[The page's own description, one or two sentences]",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://store.example/products/[slug]",
+    "priceCurrency": "[EUR]",
+    "price": "[189.00, the same as the page and the Merchant Center feed]",
+    "availability": "https://schema.org/InStock"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "[4.8, from real reviews shown on the page]",
+    "reviewCount": "[214]"
+  }
+}

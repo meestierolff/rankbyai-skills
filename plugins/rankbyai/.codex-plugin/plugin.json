@@ -1,7 +1,7 @@
 {
   "name": "rankbyai",
-  "version": "2.0.1",
-  "description": "Get a local business named by ChatGPT, Perplexity and Gemini and found on Google: measure the answers, see which sites they lean on, write the pages and listings, and report the counts each month.",
+  "version": "2.2.0",
+  "description": "Measure whether ChatGPT, Perplexity and Gemini name a local business, see which sites their answers cite, and plan the work: site fixes, listings and pages, with counts each month.",
   "author": {
     "name": "Rank By AI",
     "url": "https://rankbyai.live"
@@ -21,13 +21,15 @@
   "interface": {
     "displayName": "Rank By AI",
     "shortDescription": "Local AI and Maps visibility",
-    "longDescription": "Rank By AI plans, writes, proves and measures the work that gets a local business named by AI assistants and found on Google. Measure in how many answers the business is named, see which directories, lists and reviews those answers lean on, write pages and listing texts as drafts for the owner, and draft the month's report from stored counts. Anything that costs money shows its price and starts after you say yes. AI answers vary from one run to the next: the results are counts from a date, never a promise of a place.",
+    "longDescription": "Rank By AI measures whether AI assistants name a local business, shows which sites their answers cite, and plans, writes and reports the work. Measure in how many answers the business is named, see which directories, lists and reviews those answers lean on, write pages and listing texts as drafts for the owner, and draft the month's report from stored counts. Anything that costs money shows its price and starts after you say yes. AI answers vary from one run to the next: the results are counts from a date, never a promise of a place.",
     "developerName": "Rank By AI",
     "category": "Productivity",
     "capabilities": [
       "AI visibility measurement",
       "Google Maps grids",
       "Citation sources",
+      "Weekly question panel",
+      "Drafts from one study",
       "Monthly reports"
     ],
     "websiteURL": "https://rankbyai.live",
@@ -97,7 +99,7 @@
         "commerce_description": "The plugin sells nothing and takes no payment."
       },
       "publication": {
-        "release_notes": "2.0.0: Rank By AI on its new platform. Five skills (setup, AI visibility audit, local sources, daily article, monthly report) and the hosted MCP server with OAuth 2.1 sign-in and refresh tokens: measure how often AI answers name a business, the sites they cite, the work queue, drafts sent to the owner’s website system, and monthly reports. Every tool has a title and the hints that say whether it reads, destroys or reaches outside. 2.0.1: the README says what the tools that send, publish, delete or cost money do."
+        "release_notes": "2.0.0: Rank By AI on its new platform. Five skills (setup, AI visibility audit, local sources, daily article, monthly report) and the hosted MCP server with OAuth 2.1 sign-in and refresh tokens: measure how often AI answers name a business, the sites they cite, the work queue, drafts sent to the owner’s website system, and monthly reports. Every tool has a title and the hints that say whether it reads, destroys or reaches outside. 2.0.1: the README says what the tools that send, publish, delete or cost money do. 2.0.2: the description says what the plugin measures, and .mcp.json names the server's OAuth addresses. 2.1.0: a sixth skill, rankbyai-operator-playbook: Jacky Chou's SEO operator playbook (2027 edition) in Rank By AI's own words, with its scripts and templates and the Rank By AI tools for each step; check_site gives a verdict, four tiers and a ten-row scorecard. 2.2.0: nine skills: weekly-prompt-panel, ai-boost-loop and study-cascade are new, for the tools weekly_prompt_panel, citation_gap_todo, page_freshness_audit and generate_study_cascade; the playbook is now called jacky-chou-seo-ai-playbook and gives a risk level per tactic."
       }
     }
   }

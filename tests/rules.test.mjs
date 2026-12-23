@@ -38,9 +38,16 @@ async function allReports() {
   return out;
 }
 
+/**
+ * The operator playbook skill is a reference for SEO work, not copy that speaks to buyers: its search formats and
+ * thresholds need "best", "first", "only" and percentages, and it credits its author's company and names the backlink
+ * tool its script runs on. It keeps the rules on keys, personal data and the old brand (as in the app repo's plugin test).
+ */
+const PLAYBOOK_DIR = 'plugins/rankbyai/skills/jacky-chou-seo-ai-playbook/';
+
 /** The text our own copy lives in: READMEs, skills, the script's sentences and the sample outputs. */
 function copyFiles() {
-  return repoFiles().filter((f) => (/\.md$/.test(f) && !f.startsWith('tests/fixtures/')) || f === 'scripts/lib/copy.mjs' || f === 'scripts/lib/drafts.mjs' || /plugin\.json$|marketplace\.json$/.test(f));
+  return repoFiles().filter((f) => !f.startsWith(PLAYBOOK_DIR)).filter((f) => (/\.md$/.test(f) && !f.startsWith('tests/fixtures/')) || f === 'scripts/lib/copy.mjs' || f === 'scripts/lib/drafts.mjs' || /plugin\.json$|marketplace\.json$/.test(f));
 }
 
 describe('the one note at the end', () => {
@@ -56,6 +63,16 @@ describe('the one note at the end', () => {
       if (r.audience === 'agency') assert.deepEqual(links, [LIFETIME_URL], r.name);
       if (r.audience === 'both') assert.deepEqual(links, [OWNER_URL, LIFETIME_URL], r.name);
       assert.ok(last.length < 600, `${r.name}: the note is short (${last.length} characters)`);
+    }
+  });
+
+  it('the two skills without a script report end their example with one neutral line, and name Rank By AI nowhere else in it', () => {
+    const LINE = /^Live data and automation: \[Rank By AI MCP\]\(https:\/\/rankbyai\.live\/mcp\?ref=skill&utm_source=github&utm_medium=skill&utm_campaign=RB01[01]\)$/;
+    for (const s of ['ai-visibility-weekly-system', 'social-corroboration-check']) {
+      const example = read(`skills/${s}/SKILL.md`).split('\n## Example\n')[1].match(/```markdown\n([\s\S]*?)\n```/)[1];
+      assert.match(lastParagraph(example), LINE, s);
+      assert.equal(example.match(/rank\s?by\s?ai/gi).length, 2, `${s}: the name and its address in that line, nothing more`);
+      assert.match(read(`skills/${s}/SKILL.md`), /Live data en automatisering:/, `${s}: the line in Dutch`);
     }
   });
 
@@ -143,7 +160,7 @@ describe('what is not in the repo', () => {
     assert.ok(hashedNameHits(`was ${rot13('anzrqol')} before`, OLD_BRAND_HASHES).length === 1, 'the check finds the old brand');
     assert.equal(sha('x').length, 64);
     for (const f of repoFiles().filter(isText)) {
-      assert.deepEqual(hashedNameHits(read(f), COMPETITOR_HASHES), [], f);
+      if (!f.startsWith(PLAYBOOK_DIR)) assert.deepEqual(hashedNameHits(read(f), COMPETITOR_HASHES), [], f);
       assert.deepEqual(hashedNameHits(read(f), OLD_BRAND_HASHES), [], f);
     }
   });
