@@ -4,11 +4,13 @@
 // text count. Prints JSON: orphan money pages (fewer than 3 such links), and per page its inbound count, click depth
 // from the home page and whether one link to it sits in the upper 40% of a linking page's text.
 //   node internal-link-graph.mjs https://example.com > link-graph.json
-// Node 18 or later (global fetch). MONEY=regex overrides which paths are money pages.
+// Node 18 or later. MONEY=regex overrides which paths are money pages.
 // It connects to the site you name and to its www or bare form, on the same port, and nowhere else: a sitemap, a page
 // or a redirect that names another host, another port or a private address is left out and counted in `leftOut`.
 
 import { lookup } from 'node:dns/promises'
+import http from 'node:http'
+import https from 'node:https'
 import { isIP } from 'node:net'
 
 const start = process.argv[2]
@@ -30,20 +32,35 @@ const isPrivate = (ip) => {
   return a === '::' || a === '::1' || /^f[cd]|^fe[89ab]/.test(a) || a !== ip.toLowerCase()
 }
 const port = (u) => u.port || (u.protocol === 'https:' ? '443' : '80')
-const hostOk = new Map([[home.hostname, true]]) // the host you typed is yours to choose, on your own network too
+const found = new Map()
+/**
+ * The addresses of a host, looked up once and kept for the whole run: what was checked is what is connected to, also
+ * when the name answers something else a moment later. None for a private address, except of the host you typed: that
+ * one is yours to choose, on your own network too.
+ */
+const addressesOf = (name) => {
+  if (!found.has(name)) found.set(name, lookup(name.replace(/^\[|\]$/g, ''), { all: true }).then(
+    (l) => (name === home.hostname || !l.some((x) => isPrivate(x.address)) ? l.sort((a, b) => a.family - b.family) : []), () => []))
+  return found.get(name)
+}
+const request = (u, list, signal) => new Promise((resolve, reject) => {
+  (u.protocol === 'https:' ? https : http).get(u, {
+    signal, headers: { 'user-agent': UA },
+    lookup: (_name, opts, done) => (opts.all ? done(null, list) : done(null, list[0].address, list[0].family)),
+  }, resolve).on('error', reject)
+})
 /** Is this address on the site you named: http(s), its host or the www or bare form of it, and the same port? */
 const onSite = async (u) => {
   if (!/^https?:$/.test(u.protocol) || u.username || u.password) return false
   if (u.hostname.replace(/^www\./, '') !== host) return false
   if (port(u) !== port(home) && !(!u.port && !home.port)) return false
-  if (!hostOk.has(u.hostname)) hostOk.set(u.hostname, await lookup(u.hostname, { all: true }).then((l) => l.length > 0 && !l.some((x) => isPrivate(x.address)), () => false))
-  return hostOk.get(u.hostname)
+  return (await addressesOf(u.hostname)).length > 0
 }
 let leftOut = 0
 /** At most MAX_BYTES of the answer, so a page cannot fill the memory. */
 const read = async (r) => {
   const parts = []; let size = 0
-  for await (const part of r.body ?? []) { parts.push(part); size += part.length; if (size >= MAX_BYTES) break }
+  for await (const part of r) { parts.push(part); size += part.length; if (size >= MAX_BYTES) break }
   return Buffer.concat(parts).subarray(0, MAX_BYTES).toString('utf8')
 }
 const get = async (url) => {
@@ -52,10 +69,11 @@ const get = async (url) => {
     const signal = AbortSignal.timeout(10_000)
     for (let hop = 0; hop < 6; hop++) {
       if (!(await onSite(at))) { leftOut++; return null }
-      const r = await fetch(at, { headers: { 'user-agent': UA }, redirect: 'manual', signal })
-      const to = r.status >= 300 && r.status < 400 ? r.headers.get('location') : null
-      if (!to) return r.ok ? { url: at.href, text: await read(r) } : null
-      await r.body?.cancel()
+      const r = await request(at, await addressesOf(at.hostname), signal)
+      const to = r.statusCode >= 300 && r.statusCode < 400 ? r.headers.location : null
+      if (!to && r.statusCode === 200) return { url: at.href, text: await read(r) }
+      r.destroy()
+      if (!to) return null
       at = new URL(to, at)
     }
   } catch { /* no answer, or not an address */ }
@@ -84,8 +102,8 @@ const maps = [...robots.matchAll(/^\s*sitemap:\s*(\S+)/gim)].map((m) => m[1])
 /** The sitemap robots.txt names, or /sitemap.xml when it names none or one that gives nothing. */
 const listed = async (named) => {
   const own = `${origin}/sitemap.xml`
-  const found = named && named !== own ? await locs(named) : []
-  return found.length ? found : locs(own)
+  const list = named && named !== own ? await locs(named) : []
+  return list.length ? list : locs(own)
 }
 const urls = [...new Set([`${origin}/`, ...(await listed(maps[0])).filter((u) => key(u))])].slice(0, MAX)
 
