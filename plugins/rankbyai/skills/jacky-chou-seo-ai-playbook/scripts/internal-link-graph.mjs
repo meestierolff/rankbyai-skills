@@ -5,20 +5,61 @@
 // from the home page and whether one link to it sits in the upper 40% of a linking page's text.
 //   node internal-link-graph.mjs https://example.com > link-graph.json
 // Node 18 or later (global fetch). MONEY=regex overrides which paths are money pages.
+// It connects to the site you name and to its www or bare form, on the same port, and nowhere else: a sitemap, a page
+// or a redirect that names another host, another port or a private address is left out and counted in `leftOut`.
+
+import { lookup } from 'node:dns/promises'
+import { isIP } from 'node:net'
 
 const start = process.argv[2]
-if (!start) { console.error('usage: node internal-link-graph.mjs https://example.com'); process.exit(2) }
-const origin = new URL(start).origin
-const host = new URL(start).hostname.replace(/^www\./, '')
+const home = (() => { try { return new URL(start ?? '') } catch { return null } })()
+if (!home || !/^https?:$/.test(home.protocol)) { console.error('usage: node internal-link-graph.mjs https://example.com'); process.exit(2) }
+const origin = home.origin
+const host = home.hostname.replace(/^www\./, '')
+const MAX_BYTES = 5_000_000
 const MAX = Number(process.env.MAX ?? 200)
 const MONEY = new RegExp(process.env.MONEY ?? '^/(pricing|prices|plans|prijzen|tarieven|collections?|products?|use-cases|vs|alternatives|tools|features|services|diensten)(/|$)|-alternative$', 'i')
 const UA = 'Mozilla/5.0 (compatible; internal-link-graph/1.0; run by the site owner)'
 
+const isPrivate = (ip) => {
+  const a = ip.toLowerCase().replace(/^::ffff:/, '')
+  if (isIP(a) === 4) {
+    const [p, q] = a.split('.').map(Number)
+    return p === 0 || p === 10 || p === 127 || (p === 169 && q === 254) || (p === 172 && q >= 16 && q <= 31) || (p === 192 && q === 168) || (p === 100 && q >= 64 && q <= 127)
+  }
+  return a === '::' || a === '::1' || /^f[cd]|^fe[89ab]/.test(a) || a !== ip.toLowerCase()
+}
+const port = (u) => u.port || (u.protocol === 'https:' ? '443' : '80')
+const hostOk = new Map([[home.hostname, true]]) // the host you typed is yours to choose, on your own network too
+/** Is this address on the site you named: http(s), its host or the www or bare form of it, and the same port? */
+const onSite = async (u) => {
+  if (!/^https?:$/.test(u.protocol) || u.username || u.password) return false
+  if (u.hostname.replace(/^www\./, '') !== host) return false
+  if (port(u) !== port(home) && !(!u.port && !home.port)) return false
+  if (!hostOk.has(u.hostname)) hostOk.set(u.hostname, await lookup(u.hostname, { all: true }).then((l) => l.length > 0 && !l.some((x) => isPrivate(x.address)), () => false))
+  return hostOk.get(u.hostname)
+}
+let leftOut = 0
+/** At most MAX_BYTES of the answer, so a page cannot fill the memory. */
+const read = async (r) => {
+  const parts = []; let size = 0
+  for await (const part of r.body ?? []) { parts.push(part); size += part.length; if (size >= MAX_BYTES) break }
+  return Buffer.concat(parts).subarray(0, MAX_BYTES).toString('utf8')
+}
 const get = async (url) => {
   try {
-    const r = await fetch(url, { headers: { 'user-agent': UA }, redirect: 'follow', signal: AbortSignal.timeout(10_000) })
-    return r.ok ? { url: r.url, text: await r.text() } : null
-  } catch { return null }
+    let at = new URL(url)
+    const signal = AbortSignal.timeout(10_000)
+    for (let hop = 0; hop < 6; hop++) {
+      if (!(await onSite(at))) { leftOut++; return null }
+      const r = await fetch(at, { headers: { 'user-agent': UA }, redirect: 'manual', signal })
+      const to = r.status >= 300 && r.status < 400 ? r.headers.get('location') : null
+      if (!to) return r.ok ? { url: at.href, text: await read(r) } : null
+      await r.body?.cancel()
+      at = new URL(to, at)
+    }
+  } catch { /* no answer, or not an address */ }
+  return null
 }
 const key = (u) => { try { const x = new URL(u, origin); return x.hostname.replace(/^www\./, '') === host ? (x.pathname.replace(/\/+$/, '') || '/') : null } catch { return null } }
 const strip = (html, tag) => html.replace(new RegExp(`<${tag}\\b[\\s\\S]*?</${tag}>`, 'gi'), ' ')
@@ -40,7 +81,13 @@ const locs = async (url, depth = 0) => {
 }
 const robots = (await get(`${origin}/robots.txt`))?.text ?? ''
 const maps = [...robots.matchAll(/^\s*sitemap:\s*(\S+)/gim)].map((m) => m[1])
-const urls = [...new Set([`${origin}/`, ...(await locs(maps[0] ?? `${origin}/sitemap.xml`)).filter((u) => key(u))])].slice(0, MAX)
+/** The sitemap robots.txt names, or /sitemap.xml when it names none or one that gives nothing. */
+const listed = async (named) => {
+  const own = `${origin}/sitemap.xml`
+  const found = named && named !== own ? await locs(named) : []
+  return found.length ? found : locs(own)
+}
+const urls = [...new Set([`${origin}/`, ...(await listed(maps[0])).filter((u) => key(u))])].slice(0, MAX)
 
 const pages = new Map()
 for (let i = 0; i < urls.length; i += 4) {
@@ -70,7 +117,7 @@ const rows = [...pages.keys()].map((route) => ({
   verdict: (inbound.get(route)?.from.size ?? 0) < 3 ? 'orphan' : (inbound.get(route)?.from.size ?? 0) < 10 ? 'underlinked' : 'healthy',
 })).sort((a, b) => a.contextualInbound - b.contextualInbound)
 console.log(JSON.stringify({
-  site: origin, read: pages.size, listed: urls.length,
+  site: origin, read: pages.size, listed: urls.length, leftOut,
   orphanMoneyPages: rows.filter((r) => r.money && r.contextualInbound < 3).map((r) => r.route),
   deeperThan3: rows.filter((r) => r.money && (r.clickDepth === null || r.clickDepth > 3)).map((r) => r.route),
   pages: rows,

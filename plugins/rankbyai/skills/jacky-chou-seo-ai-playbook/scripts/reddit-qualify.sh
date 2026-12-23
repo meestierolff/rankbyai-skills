@@ -8,13 +8,16 @@
 set -u
 url="${1:-}"; proof="${2:-}"
 [ -n "$url" ] || { echo "usage: sh reddit-qualify.sh <thread url> [--ranks|--cited]" >&2; exit 2; }
+case "$url" in https://www.reddit.com/r/*|https://old.reddit.com/r/*|https://new.reddit.com/r/*|https://reddit.com/r/*) ;; *) echo "not a Reddit thread: give its address, https://www.reddit.com/r/SUB/comments/ID/slug/" >&2; exit 2 ;; esac
 UA="reddit-qualify/1.0 (a reader checking one thread)"
+ask() { curl -q -sL --globoff --proto '=https' --proto-redir '=https' -A "$UA" --url "$1"; }
 base="${url%%\?*}"; base="${base%/}"
-if [ -n "${THREAD_JSON:-}" ]; then thread=$(cat "$THREAD_JSON"); else thread=$(curl -sL -A "$UA" "$base.json"); fi
+if [ -n "${THREAD_JSON:-}" ]; then thread=$(cat "$THREAD_JSON"); else thread=$(ask "$base.json"); fi
 printf '%s' "$thread" | jq -e . > /dev/null 2>&1 || { echo "Reddit sent no JSON for $base.json (it often refuses scripts): save it from a browser and pass THREAD_JSON=file" >&2; exit 1; }
 sub=$(printf '%s' "$thread" | jq -r '.[0].data.children[0].data.subreddit // empty')
 [ -n "$sub" ] || { echo "no thread data at $base.json" >&2; exit 1; }
-if [ -n "${RULES_JSON:-}" ]; then rules=$(cat "$RULES_JSON"); else rules=$(curl -sL -A "$UA" "https://www.reddit.com/r/$sub/about/rules.json"); fi
+case "$sub" in *[!A-Za-z0-9_-]*) echo "the thread names no usable subreddit" >&2; exit 1 ;; esac
+if [ -n "${RULES_JSON:-}" ]; then rules=$(cat "$RULES_JSON"); else rules=$(ask "https://www.reddit.com/r/$sub/about/rules.json"); fi
 printf '%s' "$rules" | jq -e . > /dev/null 2>&1 || { echo "no rules JSON for r/$sub: save it from a browser and pass RULES_JSON=file" >&2; rules='{}'; }
 printf '%s' "$thread" | jq '.[0].data.children[0].data | {title, subreddit, archived, locked, score, num_comments}'
 pass=0
