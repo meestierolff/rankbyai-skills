@@ -114,7 +114,7 @@ Overal te gebruiken: `--lang en|nl` (de taal van het rapport), `--audience owner
 | [`local-sources`](plugins/rankbyai/skills/local-sources/SKILL.md) | Zorgt dat je op de gidsen, lijsten, reviewsites en forums komt die de antwoorden citeren, en legt het bewijs vast |
 | [`daily-article`](plugins/rankbyai/skills/daily-article/SKILL.md) | De pagina van de dag voor een zoekopdracht die de site bijna wint, als concept in je eigen websitesysteem |
 | [`study-cascade`](plugins/rankbyai/skills/study-cascade/SKILL.md) | Eén onderzoek als zes concepten: blog, documentatie, YouTube-script, LinkedIn, Facebook en X |
-| [`jacky-chou-seo-ai-playbook`](plugins/rankbyai/skills/jacky-chou-seo-ai-playbook/SKILL.md) | Het SEO-playbook van Jacky Chou in onze eigen woorden, met een risiconiveau per tactiek en de tool die het werk doet |
+| [`rankbyai-operator-playbook`](plugins/rankbyai/skills/rankbyai-operator-playbook/SKILL.md) | Hoe Rank By AI een site aanpakt, stap voor stap, met een risiconiveau per tactiek en de tool die het werk doet |
 | [`monthly-report`](plugins/rankbyai/skills/monthly-report/SKILL.md) | Het maandrapport uit opgeslagen tellingen en het gedane werk |
 
 ## Indeling

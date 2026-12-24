@@ -1,4 +1,4 @@
-Audit <domain> with the SEO operator playbook (Rank By AI's jacky-chou-seo-ai-playbook skill).
+Audit <domain> with Rank By AI's operator playbook (the rankbyai-operator-playbook skill).
 Read the live site: robots.txt, the status for Googlebot, Bingbot, OAI-SearchBot and PerplexityBot, a made-up address,
 canonicals, one h1, pricing and menu in the server HTML. With Rank By AI connected: check_site, then get_site_check.
 Never write "likely" or "not verified": say what was read, and what timed out.

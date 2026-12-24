@@ -14,7 +14,7 @@ The folder holds:
   - `weekly-prompt-panel`: the same buyer questions in ChatGPT, Claude, Gemini and Perplexity every week, on your own keys, and the cited sites that miss the business as a to-do list.
   - `ai-boost-loop`: the AI Boost cycle done yourself: count, find the gaps, repair, and count again.
   - `study-cascade`: one study as a blog post, a docs page, a YouTube script, LinkedIn, Facebook and X, each a draft with the study's own figures.
-  - `jacky-chou-seo-ai-playbook`: with a risk level per tactic, Jacky Chou's SEO operator playbook (2027 edition) in Rank By AI's own words: the technical and AI-bot gate, the triage and the ten-row scorecard, on-page structure, Search Console workflows, internal links, content pace, links by age, indexing, AI search, Reddit drafts, local, store, migrations and recovery, with the Rank By AI tools for each step. Its `scripts/` and `templates/` folders hold our own versions of the playbook's scripts and templates; they read public pages or your own files and change nothing.
+  - `rankbyai-operator-playbook`: how Rank By AI works a site, step by step, with a risk level per tactic: the technical and AI-bot gate, the triage and the ten-row scorecard, on-page structure, Search Console workflows, internal links, content pace, links by age, indexing, AI search, Reddit drafts, local, store, migrations and recovery, with the Rank By AI tools for each step. Its `scripts/` and `templates/` folders read public pages or your own files and change nothing.
 - `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`: the manifests for Claude Code, Codex and Cursor.
 
 ## What is sent where
