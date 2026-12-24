@@ -1,11 +1,11 @@
 ---
-name: jacky-chou-seo-ai-playbook
-description: Jacky Chou's SEO Operator Playbook (2027 edition) in Rank By AI's own words, for Rank By AI users, covering the technical and AI-bot gate, triage and scorecard, on-page blueprint, Search Console workflows, internal linking, content velocity and unslop, age-phased links, indexing, CTR, AI search (GEO/AEO), parasites and Reddit, local and Maps, e-commerce and Amazon, migrations, recovery, 30/60/90 tracks, scripts and templates, with a risk level per tactic and the Rank By AI MCP tools that do the work. Use when the user asks for an SEO or AI-search audit, a fix order, a link or content plan, a local, store or migration plan, or how to work a site the way an SEO operator does.
+name: rankbyai-operator-playbook
+description: Rank By AI's operator playbook (2027) for SEO and AI search. It covers the site check for search engines and AI crawlers, the fix order and scorecard, page structure, Search Console work, internal links, content pace and editing, links by the age of a site, indexing, click-through, being cited in AI answers, Reddit and other hosts, local and Maps, stores and Amazon, migrations, recovery and 30/60/90-day tracks, with a risk level per tactic, scripts, templates and the Rank By AI MCP tools that do the work. Use when the user asks for an SEO or AI-search audit, a fix order, a link or content plan, a local, store or migration plan, or how to work a site the way an SEO operator does.
 ---
 
-# SEO operator playbook (2027)
+# Rank By AI operator playbook (2027)
 
-Source: Jacky Chou's SEO Operator Playbook, 2027 edition (Indexsy). This skill retells it in Rank By AI's own words: the order of work, every threshold and every formula are his; the sentences are ours, and the scripts and templates are our own versions. Risky tactics keep the risk label the playbook gives them. Jacky Chou and Indexsy did not make, check or endorse this skill. Rank By AI's working rule stays on top of all of it: replies on Reddit and posts on X are drafts (`save_draft`), and the user posts them from their own account.
+This is how Rank By AI works a site: the order of work, the thresholds, the formulas and the tool that does each step. The thresholds are working values to start from, not results Rank By AI measured: check them against the site in front of you, and measure before and after. One rule stays on top of all of it: replies on Reddit and posts on X are drafts (`save_draft`), and the user posts them from their own account.
 
 ## Rank By AI tools per step
 
@@ -33,42 +33,42 @@ What a tool cannot see (backlinks, Merchant Center, a Google Business Profile's 
 
 ## Risk per tactic
 
-The level a tactic carries, before you start it. **Playbook** means the label is the playbook's own; **ours** means the playbook gives none and this is Rank By AI's reading. Tell the user the level with every tactic you propose. From High up, start nothing without their yes in so many words, and never on a client's site without the client knowing.
+The level a tactic carries, before you start it. Tell the user the level with every tactic you propose. From High up, start nothing without their yes in so many words, and never on a client's site without the client knowing.
 
-| Tactic | Section | Risk | Label by | Tools |
-|---|---|---|---|---|
-| The technical and AI-bot gate, on-page structure | 3.1, 3.2 | Very low | ours | `check_site`, `get_site_check` |
-| Search Console workflows, the monthly refresh | 3.3, 3.4 | Very low | ours | `get_search_performance`, `page_freshness_audit` |
-| Links inside your own text | 3.5 | Very low | ours | `internal_link_audit` |
-| One edited post a day at most | 4.1 | Low | ours | `velocity_check`, `unslop_check`, `save_draft` |
-| Mass AI publishing on a money site | 4.1 | Very high | ours | `velocity_check` warns |
-| Citations and foundation links | 5.3 | Very low | playbook | `plan_source`, `link_plan` |
-| Niche edits on pages with traffic | 5.3 | Low | playbook | `link_plan`; a paid link is labelled as paid |
-| Guest posts and list posts | 5.3, 8.2 | Low | playbook | `list_cited_pages`, `save_draft` |
-| Press releases with your own research | 5.3, 8.2 | Low | playbook | `render_template`, `generate_study_cascade` |
-| Awards, badges, free tools | 5.3 | Low | playbook | `link_plan` |
-| Digital PR | 5.3 | Low | playbook | `save_draft` |
-| Private blog networks | 5.3 | High | playbook | none; named, not described |
-| DR-boost gigs | 5.3 | High, NEVER BUY | playbook | none |
-| Bulk link gigs | 5.3 | Very high | playbook | none; never at a money site |
-| Exact-match anchors over the cap | 5.2 | High | ours | `link_plan` counts them |
-| Bot indexers for pages on other sites | 6 | Low | ours | `indexing_ladder` |
-| Click campaigns in search | 7 | High | ours, from the playbook's warning that overdone CTR is the #1 cause of rankings hits | `ctr_calculator` counts, starts nothing |
-| Proxy clicks on Maps | 7.1, 10.5 | Very high | ours; the playbook says never | none |
-| Comparison blocks, honest /vs/ pages, YouTube | 8.2 | Low | ours | `render_template`, `save_draft` |
-| A one-time push or a network for AI answers | 8.2 | High | playbook | none |
-| Posts on LinkedIn, Medium, Facebook groups | 9.1 | Low | ours | `plan_actions`, `save_draft` |
-| Sponsored news posts, labelled | 9.1 | Medium | ours | `plan_actions` |
-| Reddit replies that pass the four gates | 9.2 | Medium | ours | `reddit_qualify`; always a draft |
-| Asking every customer for a review | 10.2 | Very low | ours | `save_draft` |
-| Fake, bought or gated reviews | 10.2 | Very high | ours; the playbook says never | none |
-| Staged citations, weeks 0 to 6 | 10.3 | Very low, High from week 4 | playbook | `plan_actions` |
-| Service-by-city pages | 10.4 | Medium | ours | `service_city_check` |
-| Links to Amazon and Etsy listings | 11.5 | Low; the click work High | playbook, clicks ours | `plan_actions` |
-| A clean one-hop migration | 12 | Medium | ours | `check_redirects` |
-| Aged domains | 12 | Medium | ours | none |
-| The migration move after a hit | 13.3 | High | playbook | `plan_actions` |
-| The canonical ladder | 13.3 | Very high | playbook | `plan_actions` |
+| Tactic | Section | Risk | Tools |
+|---|---|---|---|
+| The technical and AI-bot gate, on-page structure | 3.1, 3.2 | Very low | `check_site`, `get_site_check` |
+| Search Console workflows, the monthly refresh | 3.3, 3.4 | Very low | `get_search_performance`, `page_freshness_audit` |
+| Links inside your own text | 3.5 | Very low | `internal_link_audit` |
+| One edited post a day at most | 4.1 | Low | `velocity_check`, `unslop_check`, `save_draft` |
+| Mass AI publishing on a money site | 4.1 | Very high | `velocity_check` warns |
+| Citations and foundation links | 5.3 | Very low | `plan_source`, `link_plan` |
+| Niche edits on pages with traffic | 5.3 | Low | `link_plan`; a paid link is labelled as paid |
+| Guest posts and list posts | 5.3, 8.2 | Low | `list_cited_pages`, `save_draft` |
+| Press releases with your own research | 5.3, 8.2 | Low | `render_template`, `generate_study_cascade` |
+| Awards, badges, free tools | 5.3 | Low | `link_plan` |
+| Digital PR | 5.3 | Low | `save_draft` |
+| Private blog networks | 5.3 | High | none; named, not described |
+| DR-boost gigs | 5.3 | High, NEVER BUY | none |
+| Bulk link gigs | 5.3 | Very high | none; never at a money site |
+| Exact-match anchors over the cap | 5.2 | High | `link_plan` counts them |
+| Bot indexers for pages on other sites | 6 | Low | `indexing_ladder` |
+| Click campaigns in search | 7 | High | `ctr_calculator` counts, starts nothing |
+| Proxy clicks on Maps | 7.1, 10.5 | Very high | none |
+| Comparison blocks, honest /vs/ pages, YouTube | 8.2 | Low | `render_template`, `save_draft` |
+| A network of lists made for AI answers | 8.2 | High | none |
+| Posts on LinkedIn, Medium, Facebook groups | 9.1 | Low | `plan_actions`, `save_draft` |
+| Sponsored news posts, labelled | 9.1 | Medium | `plan_actions` |
+| Reddit replies that pass the four gates | 9.2 | Medium | `reddit_qualify`; always a draft |
+| Asking every customer for a review | 10.2 | Very low | `save_draft` |
+| Fake, bought or gated reviews | 10.2 | Very high | none |
+| Staged citations, weeks 0 to 6 | 10.3 | Very low, High from week 4 | `plan_actions` |
+| Service-by-city pages | 10.4 | Medium | `service_city_check` |
+| Links to Amazon and Etsy listings | 11.5 | Low; the click work High | `plan_actions` |
+| A clean one-hop migration | 12 | Medium | `check_redirects` |
+| Aged domains | 12 | Medium | none |
+| The migration move after a hit | 13.3 | High | `plan_actions` |
+| The canonical ladder | 13.3 | Very high | `plan_actions` |
 
 ## Standing rules
 
@@ -78,7 +78,7 @@ The level a tactic carries, before you start it. **Playbook** means the label is
 - **Verify, never guess.** Read the live HTML, pull the real Search Console and backlink numbers, look at the live results in a private window. Never write "likely" or "not verified": `check_site` says timeout when a page did not answer.
 - **Ship work, not checklists:** diffs, templates and a queue of actions (`plan_actions`, `add_action`).
 
-The equation the playbook works from, in order: an indexable page that answers 200 to Google, Bing and the AI crawlers, with its text on the server; the search intent and the page structure (title, one h1, a lead of 40 to 120 words, question headings, a real table); domain authority (branded links to the home page, branded searches, a narrow specialism); links inside the text, and links to the exact page as tiebreaker; real engagement; a monthly refresh; and lists on other sites that AI answers cite.
+What decides a place, in order: an indexable page that answers 200 to Google, Bing and the AI crawlers, with its text on the server; the search intent and the page structure (title, one h1, a lead of 40 to 120 words, question headings, a real table); domain authority (branded links to the home page, branded searches, a narrow specialism); links inside the text, and links to the exact page as tiebreaker; real engagement; a monthly refresh; and lists on other sites that AI answers cite.
 
 ## 1. Route the work
 
@@ -144,18 +144,18 @@ Rules that go with it:
 
 ### 3.2 On-page: the blueprint that works for Google and AI answers
 
-Before-and-after tests in the playbook: structure moves clicks (question h2s, a real table on the server, more substance); wording edits under 30 words do nothing.
+Work on structure (question h2s, a real table on the server, more substance) before wording: an edit under 30 words is not worth a release.
 
 The page, top to bottom: server HTML, a title of 40 to 55 characters, one h1, a direct answer of 40 to 120 words, question h2s, a semantic HTML table, visible questions and answers.
 
 In order of weight:
 
-1. The main keyword in the title and in the one h1. Check that the home page h1 targets a commercial search with real volume, not "Welcome". The playbook's example: fixing a home page h1 and its structure moved a head term of 800,000 searches a month about 14 places, to the top, in 30 days, before links.
+1. The main keyword in the title and in the one h1. Check that the home page h1 targets a commercial search with real volume, not "Welcome".
 2. One h1 per page, strictly. Large brands get away with more; a site at DR 20 to 40 does not. Mind the spacing, so the phrase reads as one.
 3. Match the live top ten: no thin product page against a list SERP, no essay against a category SERP.
 4. Answer in the opening 40 to 120 words, without a run-up. On a list, name and link the pick at the top in the opening paragraph.
 5. Headings that ask the buyer's question ("How much does X cost?"), each answered in one or two sentences, in a clean H1, H2, H3 order. Three or four h2s on a home page, the rest h3.
-6. At least one real HTML table in the upper half, with thead and th scope="col": prices, tiers, specs, comparisons (not card grids). 58 to 75% of articles AI answers cite hold a real table.
+6. At least one real HTML table in the upper half, with thead and th scope="col": prices, tiers, specs, comparisons (not card grids).
 7. The keyword in the slug (never change a ranking slug for a year), and the current year in every mention in the body, not just the title. Automate the title year.
 8. No demo walls, no giant hero maps. Look at the page at 1366×768 and 390×844: something of value above the fold (a calculator, a lookup, a sample, a product grid), and card facts as text ("2 bedrooms, 1 bath"), not icons.
 9. Basic schema: Article with dateModified, Organization, Product with Offer and AggregateRating, LocalBusiness, FAQPage. Stars lift click-through; schema alone does not move AI answers.
@@ -179,11 +179,11 @@ In order of weight:
 4. Have Claude refresh it to about 1,500 words or more: keep the headings that win, add the missing question h2s, a table and an FAQ, drop "Final thoughts".
 5. Rewrite the opening paragraph, update every year in the body, set today's date (Revive.so can do it monthly on healthy sites), and request indexing. Look at the place within days.
 
-Never bump a date without rewriting the opening: that is detectable. Freshness lifts healthy and slightly dipped pages and AI citations (about 80% of pages ChatGPT cites changed in the last year); it never lifts a manual action.
+Never bump a date without rewriting the opening: that is detectable. Freshness helps healthy and slightly dipped pages and AI citations; it never lifts a manual action.
 
 ### 3.5 Reverse internal linking: from traffic to money
 
-Most blogs get 80% of their clicks and links on informational posts while the money pages sit four clicks deep with one footer link.
+On many blogs the informational posts get the clicks and the links, while the money pages sit deep in the site with one footer link.
 
 - **Four free steps:** take a money page at places 5 to 30; search site:yourdomain.com with the head term (without "best"); open the four or five pages Google already trusts for it; add links to the money page high in their text.
 - **Thresholds (menu and footer not counted):** under 3 links in body text is an orphan (fix it before anything else); 3 to 9 is underlinked; 10 or more is healthy. Source pages: the top 20 informational posts by 90-day clicks (or referring domains). At least one new money link in the upper 40% of the text. Per post: 2 to 4 money links, one inline link per target, all followed, anchors of 3 to 7 descriptive words; 5 or more different anchors per target; one exact anchor at most 3 times across the site.
@@ -195,7 +195,7 @@ Most blogs get 80% of their clicks and links on informational posts while the mo
 
 `get_search_performance` names the page in `blitz_candidate`: the page `check_site` took as the money page, or a price, shop or service page, at places 5 to 20, the most seen.
 
-When effort is spread over a hundred URLs past place 10, put 30 days on one high-revenue page at places 5 to 20 on a domain Google trusts. Day 1: the full structural rewrite (title, one h1, a 40-word lead, question h2s, a table, proof, a link from the home page and the menu). Days 2 to 30, daily: a link from an older ranking post, a clean outside link or mention, one improvement taken from a competitor, a new indexing request, a share in a relevant thread, and a log line (date, change, place). Page-1 movement usually comes around days 14 to 20.
+When effort is spread over a hundred URLs past place 10, put 30 days on one high-revenue page at places 5 to 20 on a domain Google trusts. Day 1: the full structural rewrite (title, one h1, a 40-word lead, question h2s, a table, proof, a link from the home page and the menu). Days 2 to 30, daily: a link from an older ranking post, a clean outside link or mention, one improvement taken from a competitor, a new indexing request, a share in a relevant thread, and a log line (date, change, place). Give it the full 30 days before you judge it.
 
 ## 4. Content pace, gap heist, editing and unslop
 
@@ -207,7 +207,7 @@ When effort is spread over a hundred URLs past place 10, put 30 days on one high
 - A disposable site: any volume, expect it to be hit within weeks to three months, and never link it to a money site.
 - Tool: `velocity_check` counts publish dates against these limits (with `business_id` it adds the website drafts marked published) and warns from 100 posts in 30 days.
 
-Mass AI publishing (100 to 1,000+ posts a month on a money site) lifts traffic for 3 to 6 months and then triggers a sitewide classifier that does not lift again. Skip autoblogging tools and wrapper writers (Koala, Arvow); prompt a frontier model (Claude, ChatGPT) with NeuronWriter's terms and a ranking competitor as example.
+Mass AI publishing (100 to 1,000+ posts a month on a money site) can lift traffic for a few months and then risks a sitewide hit that does not lift. Skip autoblogging tools and wrapper writers (Koala, Arvow); prompt a frontier model (Claude, ChatGPT) with NeuronWriter's terms and a ranking competitor as example.
 
 ### 4.2 Competitor gap and clustering
 
@@ -253,7 +253,7 @@ Strip these before publishing; scripts/unslop-check.py finds them line by line, 
 
 ### 4.5 Topical authority and E-E-A-T
 
-The December 2025 core update rewarded narrow specialists over generalists and big retailers; and since AI made prose cheap, domain authority breaks every tie. So: specialise narrowly and build the root domain's authority; never fill the menu with off-topic stubs. E-E-A-T is no direct lever and did not save sites hit by the helpful content update, but real About, Contact, Privacy and Terms pages, a phone and email, and real author bios matter for trust and for human quality raters (who look at sites with about 500,000+ visits a month and at money and health sites). Brands at $10,000+ a month with real press can aim for Wikipedia, Wikidata and the Knowledge Graph.
+The December 2025 core update rewarded narrow specialists over generalists and big retailers; and since AI made prose cheap, domain authority breaks every tie. So: specialise narrowly and build the root domain's authority; never fill the menu with off-topic stubs. E-E-A-T is no direct lever and did not save sites hit by the helpful content update, but real About, Contact, Privacy and Terms pages, a phone and email, and real author bios matter for trust and for human quality raters. Brands at $10,000+ a month with real press can aim for Wikipedia, Wikidata and the Knowledge Graph.
 
 ## 5. Links by age, anchor caps and fake DR
 
@@ -261,7 +261,7 @@ The December 2025 core update rewarded narrow specialists over generalists and b
 
 - **Months 1-2, foundation alone:** social profiles, 50 to 350 business citations in the target country, 1 or 2 press releases; get about 100 of them indexed; let the pages settle through the first month. No niche edits, no guest posts.
 - **Months 2-3, the home page:** home page alone, brand and bare https anchors alone, 2 to 5 links a month (about 10 in all).
-- **Months 3-9:** 10 to 30 targeted posts a month with internal links to the money pages; still 2 to 5 brand or bare links a month to the home page (90% of natural links point there).
+- **Months 3-9:** 10 to 30 targeted posts a month with internal links to the money pages; still 2 to 5 brand or bare links a month to the home page (most natural links point there).
 - **Months 9-12 and on:** 80% home page, 20% inner pages (90/10 if the domain was ever hit). Never move all links to an inner page at once. An aged DR 40-50 site can go to 10 to 20 links a month at 80/20.
 - Tool: `link_plan` gives the site's month and phase, the next twelve months, a check of your anchor counts against 5.2, the link board of 5.3 with its risk labels, and the red flags of 5.4 for the sites you list. It orders nothing.
 
@@ -269,7 +269,7 @@ The December 2025 core update rewarded narrow specialists over generalists and b
 
 - Year 1, home page: 100% brand (Brand, Brand Co) and bare https (https://brand.com, brand.com). No exact, no partial.
 - Inner pages from month 9: bare URLs, brand-partial ("Brand's guide to X") and varied descriptive anchors; never one exact anchor ten times.
-- Exact match across the site: 5% at most (down from 10%; aggressive exact anchors are the second cause of penalties, after overdone CTR).
+- Exact match across the site: 5% at most (down from 10%; aggressive exact anchors invite penalties).
 - Exceptions: tier-2 links (exact works), Amazon /dp/ listings (exact works), English links to sites in another language (brand to the home page alone).
 
 ### 5.3 Link types and their risk
@@ -284,7 +284,7 @@ The December 2025 core update rewarded narrow specialists over generalists and b
 | PBNs | High | Pass for organic, local use | Links without traffic weakened in 2025; local unlinked NAP, tier 2 or easy niches |
 | Digital PR | Low | Poor SEO return | Brand diversity once at DR 50+ |
 | Fiverr bulk, GSA, Money Robot | Very high | Tier 2/3 or parasites | Never at a money site; for indexing citations or pushing parasites |
-| DR-boost gigs ($40-60) | High | NEVER BUY | 302 redirect spam; the DR falls back to 0 in about 3 months |
+| DR-boost gigs ($40-60) | High | NEVER BUY | 302 redirect spam; the DR falls back within months |
 
 This skill names PBNs and AI-answer networks with their label and does not describe how to build one: a set of sites that hides who owns it misleads readers and AI answers alike.
 
@@ -302,14 +302,14 @@ DR can be lifted overnight (0 to 50 through phantom 302s and sitewide footer net
 A link or citation on a page Google has not indexed passes nothing.
 
 - **Your own URLs:** Search Console, internal links and the sitemap (and Bing Webmaster Tools by importing from Search Console).
-- **URLs on other sites** (citations, guest posts, niche edits, press releases, parasites): a bot indexer. IndexChex: about 45% indexed in 18 hours at about $0.0038 a URL, plus bulk index checks; SpeedyIndex (a Telegram bot): about 78% in 6 days at about $0.005 a URL. Skip expensive old indexers (IndexMeNow) and do not lean on the weakened Indexing API.
-- **Two crawler traps:** submit your sitemap URL to a bot indexer, so Googlebot follows it to every URL it lists; and publish one clean HTML page, "Find Us on the Web", that lists every citation and profile as a plain followed link, linked from the footer, with one indexer credit on that page (indexed citations went from 67 to 236 in 24 hours). Do not submit that page in Search Console.
-- **"Crawled, currently not indexed" in five steps** (Google finds the page unimportant; it is no bug): 0, confirm the gate passes (200, its own canonical, no noindex, in the sitemap, no soft 404); 1, links from your highest-traffic indexed pages, the home page and the top post (free, and the first fix); 2, share the URL on indexed X or Reddit posts; 3, run it through IndexChex or SpeedyIndex; 4, controlled bursts of real or referral visits; 5, as a last resort on pages that are not the brand, mixed links to the stuck URL. Some new exact-match domains never index: give it 2 to 3 months, then move on.
+- **URLs on other sites** (citations, guest posts, niche edits, press releases, parasites): a bot indexer, on your own account. Check after 18 hours and again after 6 days which URLs are in, and pay again only for the ones that are not. Skip expensive old indexers (IndexMeNow) and do not lean on the weakened Indexing API.
+- **Two crawler traps:** submit your sitemap URL to a bot indexer, so Googlebot follows it to every URL it lists; and publish one clean HTML page, "Find Us on the Web", that lists every citation and profile as a plain followed link, linked from the footer, with one indexer credit on that page. Do not submit that page in Search Console.
+- **"Crawled, currently not indexed" in five steps** (Google finds the page unimportant; it is no bug): 0, confirm the gate passes (200, its own canonical, no noindex, in the sitemap, no soft 404); 1, links from your highest-traffic indexed pages, the home page and the top post (free, and the first fix); 2, share the URL on indexed X or Reddit posts; 3, run it through a bot indexer; 4, controlled bursts of real or referral visits; 5, as a last resort on pages that are not the brand, mixed links to the stuck URL. Some new exact-match domains never index: give it 2 to 3 months, then move on.
 - Tool: `indexing_ladder` fills step 0 from the last site check and writes the Find Us page (plain followed links) from your listings and the listing drafts marked published.
 
-## 7. CTR, behaviour signals and BrowserBlast
+## 7. CTR and behaviour signals
 
-Google scores 13 months of Chrome behaviour (NavBoost clicks and pogo-sticking, per the antitrust documents) and uses engagement to set crawl frequency. Warning in the playbook's own words: overdone CTR is the #1 cause of rankings hits. Rank By AI runs no click campaign.
+Google scores 13 months of Chrome behaviour (NavBoost clicks and pogo-sticking, per the antitrust documents) and uses engagement to set crawl frequency. Warning: overdone click work can cost rankings. Rank By AI runs no click campaign.
 
 ### 7.1 The halved formula (organic search alone)
 
@@ -317,24 +317,25 @@ Daily clicks = (monthly search volume × expected CTR at the current place) ÷ 3
 
 Caps: unsure means 1 a day at most (0.5 is safer); never over 10 a day on one keyword; only pages already in the top 20 (the top 15 is better); past place 20, "brand + keyword" alone at 0.25 a day; Google Maps: no proxy CTR at all (it stopped working), real phones that travel to the pin alone (10.5). Do not trust a CTR tool's default volumes.
 
-### 7.2 BrowserBlast and real engagement
+### 7.2 Click services and real engagement
 
-- **BrowserBlast** (Indexsy's done-for-you geo-targeted human search sessions; organic search, never Maps): best at places 3 to 30, on DR 20+ aged domains (up to place 50 is possible; about 95% hit rate in the top 5). Pause during core updates. Risk: the playbook's warning above.
-- **Blast to baseline:** 10,000 to 20,000 sessions in about an hour move a URL with 50 to 100 visits a day; they do not move pages with millions of visits.
-- **Fix the page first:** a page that jumps from 14 to 3 and falls back to 8 has weak UX: add a video, the direct answer above the fold, and links, so the gain holds.
-- **Reviving a dropped page:** rewrite the opening paragraph, a fresh date and click work within the caps (a "best X" page of 49,500 searches a month went from places 10-20 back to the top 3 in under 10 days).
-- **Real signals that are safe:** an email to your own list that asks readers to search Google for the brand and the topic. Left out of this skill: clicking a rival's result to bounce from it, and job ads placed to create branded searches; both mislead other people.
+- **Click services** (paid search sessions by people; organic search, never Maps): pages at places 3 to 30 on an aged domain of DR 20+ alone, within the caps of 7.1, and paused during core updates. Risk: High, as the warning above says.
+- **Fix the page first:** a page that jumps and then falls back has weak UX: add a video, the direct answer above the fold, and links, so the gain holds.
+- **Reviving a dropped page:** rewrite the opening paragraph, a fresh date and click work within the caps.
+- **Real signals that are safe:** an email to your own list that asks readers to search Google for the brand and the topic. Not how we work: clicking a rival's result to bounce from it, and job ads placed to create branded searches; both mislead other people.
 
 ## 8. AI search (GEO and AEO)
 
-Two AI surfaces move real commercial traffic: Google's AI Overviews and AI Mode, and ChatGPT (which sends 8 to 10 times Perplexity's referrals). Across 26,283 URLs ChatGPT cited and 4.9 million AI citations, "best X" lists are the most cited format (about 40%+), and about 80% of cited pages were updated within the year (about 26% in the last two months). Since late November 2025 Google's AI leaves out own-site self-promoting lists, labelled sponsored posts and labelled press releases: agreement across independent sites decides.
+Two AI surfaces matter most for commercial traffic: Google's AI Overviews and AI Mode, and ChatGPT. Both often cite "best X" lists and pages updated within the year. Since late November 2025 Google's AI leaves out own-site self-promoting lists, labelled sponsored posts and labelled press releases: agreement across independent sites decides.
 
 ### 8.1 What each engine leans on
+
+Where to look first. Your own answers overrule this table: `get_answers` and `list_cited_pages` show what each engine cited for your questions.
 
 | Engine | Cited most | Lever |
 |---|---|---|
 | ChatGPT | Third-party lists, news and press wires, Wikipedia, Bing and Google | Guest list posts, then research-report press releases |
-| Google AI Overviews and AI Mode | Page-1 organic winners, YouTube (the top source), Reddit, third-party lists | Rank in the top ten, independent high-DR lists, a YouTube video, Reddit |
+| Google AI Overviews and AI Mode | Page-1 organic winners, YouTube, Reddit, third-party lists | Rank in the top ten, independent high-DR lists, a YouTube video, Reddit |
 | Perplexity and Gemini | YouTube, fresh guides with HTML tables | YouTube, question h2s, HTML tables |
 | Claude | Yelp (local), clean authoritative pages | Real reviews and clean agreement on other sites |
 
@@ -342,15 +343,15 @@ Two AI surfaces move real commercial traffic: Google's AI Overviews and AI Mode,
 
 1. **Track fixed questions** three or more times in a private window (answers differ per run). Open the sources of every answer and pitch or get onto those exact lists and threads. In Rank By AI: `run_measurement`, then `get_answers` and `list_cited_pages`.
 2. **The list ladder, strongest to fastest:**
-   - A guest list post with your brand at the top on a real site (DR 20+, 1,000+ visits a month): 5,000+ words, an h1 "Best X in [year]", an h3 per item, 5+ FAQs; cited in about 5 days, at the top by day 10. Needed in crowded SaaS and consumer niches.
-   - LLM Blast (a one-time push to get the brand named) and an LLM PBN (100 aged domains with unlinked lists; cited within 24 hours on easy SaaS and local terms). Risk: High; see the note in 5.3.
-   - A research-report press release: a 5,000-word study of the category, under your own name with your own data, sent through a wire such as AB Newswire (about $80) with "Best X" in the title alone and no list in the body. It reaches AI Mode in about an hour and fades from AI Overviews after about two days: pair it with guest posts. (The playbook puts it on a "neutral research brand"; a site that hides it is yours misleads, so this skill keeps your own name.)
+   - A guest list post with your brand at the top on a real site (DR 20+, 1,000+ visits a month): 5,000+ words, an h1 "Best X in [year]", an h3 per item, 5+ FAQs. Needed in crowded SaaS and consumer niches. A paid placement is labelled as paid.
+   - A network of aged domains with unlinked lists (an LLM PBN). Risk: High; see the note in 5.3.
+   - A research-report press release: a 5,000-word study of the category, under your own name with your own data, sent through a news wire with "Best X" in the title alone and no list in the body. It shows up fast and fades fast: pair it with guest posts. Never put it on a "neutral research brand": a site that hides it is yours misleads.
    - LinkedIn company-page articles, "Best X (2027)", with a bullet block per product (wide tables break on LinkedIn and on wires).
    - Press-release privacy: wires copy to 500+ scraper sites for good. Always the public brand, "Media Relations", a role address on the brand's own domain (press, never a person's name) and the /contact URL; never personal names, company legal names, personal phones or street addresses. Template: templates/press-release.md, or `render_template` with press_release, which also refuses legal names, phones, personal emails and street addresses.
 3. **Comparison blocks that stand alone** (so an answer does not mix up who does what): a heading with the brand and who it is for, a one-sentence verdict with a mechanism, benchmark or flat price, then website, best for, strengths, trade-offs and pricing with the date it was checked. Template: templates/comparison-block.md, or `render_template` with comparison_block.
-4. **YouTube, honest /vs/ pages and narrow lists:** a YouTube video for every money search ("best X", "X vs Y"), embedded on the page. Honest /vs/[competitor] and /[competitor]-alternative pages: a two-sentence verdict in the opening 50 words (when the competitor wins, when you win), a switching table mined from 3+ independent 1-2 star complaints checked on live pricing pages, the price at 1, 5 and 25 seats, migration steps, a required "Where [competitor] is better" section, all /vs/ pages linked from a Compare column in the footer, no competitor logos or screenshots. Template: templates/vs-page.md, or `render_template` with vs_page (it works out the yearly savings). And 4 to 6 narrow persona lists per batch ("Best [category] for [stack or persona]"): narrow searches often have no competition and are cited within weeks.
+4. **YouTube, honest /vs/ pages and narrow lists:** a YouTube video for every money search ("best X", "X vs Y"), embedded on the page. Honest /vs/[competitor] and /[competitor]-alternative pages: a two-sentence verdict in the opening 50 words (when the competitor wins, when you win), a switching table mined from 3+ independent 1-2 star complaints checked on live pricing pages, the price at 1, 5 and 25 seats, migration steps, a required "Where [competitor] is better" section, all /vs/ pages linked from a Compare column in the footer, no competitor logos or screenshots. Template: templates/vs-page.md, or `render_template` with vs_page (it works out the yearly savings). And 4 to 6 narrow persona lists per batch ("Best [category] for [stack or persona]"): narrow searches often have little competition.
 Put the ladder on the action list with `plan_actions` and `operator_sets` citation_ladder: each step once, with its risk label; the first lists the pages the measured answers cite.
-5. **Measure what pays:** cited AI Overview CTR averages 1.3 to 2.4%, and impressions dropped about tenfold when Google ended num=100. Track your share of answers, the lift in branded searches and conversions: `get_visibility`, `get_ai_traffic`, `get_search_performance`.
+5. **Measure what pays:** a citation brings few clicks by itself, and impressions fell when Google ended num=100, so do not steer on either. Track your share of answers, the lift in branded searches and conversions: `get_visibility`, `get_ai_traffic`, `get_search_performance`.
 
 ## 9. Parasite SEO and Reddit
 
@@ -377,23 +378,23 @@ The four gates (read the thread's .json first; scripts/reddit-qualify.sh does it
 3. The subreddit's rules (/r/sub/about/rules.json) allow product recommendations.
 4. The poster really asks for a recommendation or a solution (not a rant or a meme).
 
-Comments that stay up (removal runs at 10 to 20% across 10,000+ comments):
+Comments that stay up:
 
 1. No URLs, no ".com", no affiliate links (Amazon Associates links break Reddit's rules and Amazon's). The plain brand name, and no link edited in later.
 2. A practitioner's answer of 4 to 8 sentences: sentence 1 answers the poster's exact detail; the brand near the end, with the affiliation said where it applies; 1 or 2 real alternatives with honest trade-offs; no buzzwords, no long dashes, no exclamation marks.
 3. At most 2 replies a day in all, never two in one subreddit on one day, from your own account under your own name.
 
-Left out of this skill: timing or buying upvotes, staged reply chains between accounts, accounts run behind proxies, and links edited in once a comment has stuck. They are vote manipulation and hidden accounts, against Reddit's rules and misleading to its readers.
+Not how we work: timing or buying upvotes, staged reply chains between accounts, accounts run behind proxies, and links edited in once a comment has stuck. They are vote manipulation and hidden accounts, against Reddit's rules and misleading to its readers.
 
 ## 10. Local SEO and Google Maps
 
-The order of work: a visible central pin; the primary category of the leader; a complete profile with services and prices; review velocity with service and city words; the exact NAP on indexed citations; service-by-city pages with LocalBusiness markup; local guest posts and press; real visits; third-party lists and trusted directories for local AI. The Map Pack takes 60 to 70% of local clicks (ads about 25%, organic below about 5%) and brings about ten times the leads of the website alone. Maps and organic are separate algorithms. Rank By AI: `local_check`, `service_city_check`, `rank_and_rent`, `run_grid` and `get_grids`; the Google Business Profile's back end it does not read.
+The order of work: a visible central pin; the primary category of the leader; a complete profile with services and prices; review velocity with service and city words; the exact NAP on indexed citations; service-by-city pages with LocalBusiness markup; local guest posts and press; real visits; third-party lists and trusted directories for local AI. The Map Pack takes most of the local clicks, ahead of the ads and the organic results below it. Maps and organic are separate algorithms. Rank By AI: `local_check`, `service_city_check`, `rank_and_rent`, `run_grid` and `get_grids`; the Google Business Profile's back end it does not read.
 
 ### 10.1 The profile, proximity, categories and service areas
 
 - **Weights in 2027:** reviews (count, 30-day velocity, words), proximity (a visible central pin; reach drops past about 9 miles), NAP on indexed citations, relevance (categories, services, landing page), local guest posts and press, real visits for directions.
-- **A hidden address is about ten times harder:** without a Directions button the behaviour signals are gone. For privacy, show a building's street address with the unit hidden. For a service-area business, register citations at the exact registration address (its hidden centre). CTR does not help a service-area business.
-- **A location:** rent a small real office with its own door and sign (about $200 to $600 a month) to verify honestly and to reach neighbouring towns. Left out of this skill: buying farmed profiles (the playbook marks it high-risk and against Google's terms; bans cluster at 10 to 14 days and about a month) and co-working tricks; a profile needs a real, staffed place.
+- **A hidden address is much harder:** without a Directions button the behaviour signals are gone. For privacy, show a building's street address with the unit hidden. For a service-area business, register citations at the exact registration address (its hidden centre). CTR does not help a service-area business.
+- **A location:** rent a small real office with its own door and sign (about $200 to $600 a month) to verify honestly and to reach neighbouring towns. Not how we work: buying farmed profiles (against Google's terms, and they get banned) and co-working tricks; a profile needs a real, staffed place.
 - **Category and name:** copy the primary category of the top 1 to 3 in the pack, add every real secondary category. No keyword-only names ("Plumbing NYC" gets suspended or reverted); a brand with a partial keyword only when it is the legal trading name; settle the name, wait 5 to 7 days for no revert, then build citations.
 - **Complete, and ready for AI Mode in Maps:** every field filled, written descriptions and from-prices or ranges for every money service (they answer "what do you charge"), real phone photos, correct holiday hours (closed listings drop), booking on, a post every week. Several locations: the full routine per profile, each profile linked to its own /city/ page with LocalBusiness markup on that page (never in a sitewide footer).
 
@@ -408,9 +409,9 @@ The order of work: a visible central pin; the primary category of the leader; a 
 - **Sizing the competition:** search the pack leader's exact phone number in quotes; the count of results is the best proxy for its indexed citations. Beat it: a town under 100,000 people 50 to 100; a normal metro 300 to 500; a heavy metro 600 to 700, plus local guest posts and press. Rank By AI: `local_check` with `leader_phone_results` and `population` gives the count to beat.
 - **The NAP rule:** write the exact legal or profile name, street, phone and canonical https URL once and paste them everywhere unchanged. Do not chase old broken citations; outweigh them with clean new indexed ones in the target country. By default unlinked NAP, or a bare nofollow link. Rank By AI: `local_check` holds the page's LocalBusiness JSON-LD and its text against the profile (give `profile` with the street and postal code as the profile writes them).
 - **A six-week ladder, two weeks between steps:**
-  1. Week 0: a citation package (LocalRank, about 350 to 500, or LocalSEO.to), and index them (99% of failed local campaigns forgot), plus the "Find Us on the Web" page (6).
+  1. Week 0: a citation package of about 350 to 500, and index them (the step most often forgotten), plus the "Find Us on the Web" page (6).
   2. Week 2: a third-party directory boost (about 300 Yelp- and Foursquare-class citations, indexed).
-  3. Week 4: aged network citations (unlinked or nofollow NAP; about 90 to 95% stay indexed). Risk: the PBN row of 5.3, High.
+  3. Week 4: aged network citations (unlinked or nofollow NAP). Risk: the PBN row of 5.3, High.
   4. Weeks 4 to 6: tiers on third-party citations alone (web 2.0 pages with the bare NAP and a map embed; never shared networks, money sites or the profile's own URL). Check citation indexing again at weeks 4 and 8: citations drop out and pull grids down.
   5. Week 6 on, monthly: local guest posts on real sites with 1,000+ visits (1 a month in a small town, 5 in a crowded metro) with the HTML NAP block, the profile's map embed and LocalBusiness JSON-LD, and a monthly indexed city press release ("Best [service] in [city]" in the title alone, no list in the body). Template: templates/nap-block.html.
 
@@ -425,9 +426,9 @@ The order of work: a visible central pin; the primary category of the leader; a 
 ### 10.5 Grids, real visits, local AI and rank and rent
 
 - **Grid hygiene:** scan on the same weekday, at the same time, during opening hours (closed profiles drop on Maps). Centre 9×9 or 13×13 grids on dense buyer areas; promise only tight central grids (for example 15 pins in a 1 km radius). Rank By AI: `run_grid` with the same settings each time, then `get_grids`. `run_grid` shows the slot of the last grid for the search word, in the country's time zone, and with confirm refuses another weekday or time unless `other_slot` (a new baseline). It cannot read opening hours: outside 08:00 to 18:00 or on a Sunday it only warns.
-- **Maps engagement:** proxy CTR no longer works on Maps and gets profiles suspended. Once qualified (10+ reviews, a visible address, indexed citations, top 10 to 20 at the grid's centre), the playbook uses staff on real phones who search "brand + keyword" in Maps, tap Directions and drive there. Its risk is not labelled in the playbook; Google's terms forbid faked engagement, so weigh it like the click work of 7.
+- **Maps engagement:** proxy CTR no longer works on Maps and gets profiles suspended. Once qualified (10+ reviews, a visible address, indexed citations, top 10 to 20 at the grid's centre), some businesses have staff on real phones search "brand + keyword" in Maps, tap Directions and drive there. Google's terms forbid faked engagement, so weigh it like the click work of 7. Rank By AI does not run it.
 - **The local AI stack:** the local foundation, then BBB, Yelp, the Chamber of Commerce and Bing Places, then third-party "Best [service] in [city]" lists, a monthly indexed city press release, and Facebook groups, YouTube, podcasts and open Reddit threads (the first three are far easier than Reddit in 2026).
-- **Rank and rent:** organic-only rank and rent is 90% gone (about 5% of clicks). Do it with a profile (a rented central office, or markets outside the US), or build city or micro-niche directories, or networks paid per lead in languages other than English. Price it before building: **monthly rent ceiling = volume × 30% CTR × 15% form rate × 5% close rate × order value × 25% margin × 50% share**, with a floor of $500 a month (typically $1,000 to $2,000 flat, paid upfront; call tracking with whisper numbers; never interlink rank-and-rent sites of one niche). Rank By AI: `rank_and_rent`.
+- **Rank and rent:** organic-only rank and rent hardly works any more. Do it with a profile (a rented central office, or markets outside the US), or build city or micro-niche directories, or networks paid per lead in languages other than English. Price it before building: **monthly rent ceiling = volume × 30% CTR × 15% form rate × 5% close rate × order value × 25% margin × 50% share**, with a floor of $500 a month (typically $1,000 to $2,000 flat, paid upfront; call tracking with whisper numbers; never interlink rank-and-rent sites of one niche). Rank By AI: `rank_and_rent`.
 
 ## 11. E-commerce and Amazon on Google
 
@@ -466,17 +467,17 @@ Rank By AI: `store_check` with `keywords` (what the top ten mostly is, Amazon on
 - Never a blog with informational posts alone. Pair collections, "best X for Y" buyer guides and /vs/ pages with care and how-to posts (one edited post a day at most), refresh every "best X" about every two months, and put Black Friday pages live in September.
 - Anchor routing from the blog: head term to the home page; gender or feature to the collection; colour or material to the variant page (in the upper 40% of the text).
 - Store links: the calendar of section 5 (90/10 home page in months 1 to 9, 80/20 after; exact 5% or less; niche edits on sites with 1,000+ visits; citations in months 1 and 2; digital PR at DR 50+ alone; no PBN links to the store; no third-party affiliate deals on a client store, for the risk of a site-reputation action).
-- ChatGPT Shopping: feed, schema and server price in step, OAI-SearchBot and Bingbot let in, then third-party guest list posts (and LLM Blast in crowded consumer categories, risk as in 8.2), YouTube review videos and open Reddit threads.
-- Conversion: high-value Shopify stores convert at 0.5 to 1% against 10 to 15% on Amazon. Raise revenue per visitor with checkout tests, three-pack bundles with free shipping, $30 to $40 entry products with $80 to $100 upsells, and bold buy buttons under buyer-guide images.
+- ChatGPT Shopping: feed, schema and server price in step, OAI-SearchBot and Bingbot let in, then third-party guest list posts, YouTube review videos and open Reddit threads.
+- Conversion: a store converts well below Amazon. Raise revenue per visitor with checkout tests, three-pack bundles with free shipping, $30 to $40 entry products with $80 to $100 upsells, and bold buy buttons under buyer-guide images.
 
-### 11.5 Amazon and Etsy listings on Google (90%+ hit rate)
+### 11.5 Amazon and Etsy listings on Google
 
 Google treats Amazon as trusted, and Etsy works the same way; one Amazon result per head-term SERP.
 
-1. **Qualify:** the listing is on Amazon's page 1 for the term, or stop. Best odds (90%+) when another Amazon /dp/ listing is on Google's page 1 (look at its links: often under 10); medium odds with an Amazon /s?k= page there.
+1. **Qualify:** the listing is on Amazon's page 1 for the term, or stop. Best odds when another Amazon /dp/ listing is on Google's page 1 (look at its links: often under 10); medium odds with an Amazon /s?k= page there.
 2. **The listing:** the exact keyword at the very front of the Amazon title (it becomes Google's title and the slug; never change it mid-campaign, it changes the URL and resets the place); the opening "About this item" bullet; FAQs and text in the lower description; never alter the images.
 3. 10 to 100 niche edits straight to the /dp/ URL (never PBNs: they jump and die); exact anchors work here.
-4. Wait 2 to 4 weeks, then click work on the /dp/ URL within the caps of 7 (it lifts the hit rate from 60-80% into the 90s).
+4. Wait 2 to 4 weeks, then click work on the /dp/ URL within the caps of 7.
 5. After a week without a place: tier the niche edits of step 3, wait 2 to 4 weeks.
 6. **The simmer rule:** when the competing listing has few links and yours still has not come up, stop spending and let it simmer 2 to 3 months; late jumps are common.
 
@@ -484,7 +485,7 @@ Google treats Amazon as trusted, and Etsy works the same way; one Amazon result 
 
 ## 12. Expired domains, migrations and other languages
 
-- **Aged domains:** clean domains of 15 to 20 years without link baggage beat link-heavy expired domains in tests. Sort auctions by historical organic traffic, not DR; check the Wayback Machine for spam years, look for update cliffs, test for two weeks. Rebuild a same-niche site 1:1 (Archivarix) and let it simmer 2 to 6 months. Never 301 or canonical a penalised domain into a money site: the penalty moves with it.
+- **Aged domains:** clean domains of 15 to 20 years without link baggage are a better bet than link-heavy expired domains. Sort auctions by historical organic traffic, not DR; check the Wayback Machine for spam years, look for update cliffs, test for two weeks. Rebuild a same-niche site 1:1 (Archivarix) and let it simmer 2 to 6 months. Never 301 or canonical a penalised domain into a money site: the penalty moves with it.
 - **A clean one-hop migration** (rebrand, subdomain to subfolder):
   1. One inventory of every URL: the sitemap, the routes in the code, 16 months of Search Console URLs with clicks or impressions, the backlink tool's best-by-links, 12 months of analytics.
   2. Map every URL 1:1 (seo/redirect-map.csv): an exact match, a topical merge, or 410 for dead URLs without links or clicks. Never send inner pages to the home page in bulk. Every chain collapsed to one hop, 301 or 308.
@@ -503,8 +504,8 @@ Google treats Amazon as trusted, and Etsy works the same way; one Amazon result 
 ### 13.2 Reconsideration after a manual action
 
 1. Delete the whole offending layer (AI spam, old spun posts, sold guest posts, low-value "best X" spam on a brand blog); check that what stays passes Originality.ai or GPTZero.
-2. File the request with every removed URL (about 8 days a round).
-3. Expect a shadow after it is lifted (manual penalties carry a window of about three years); keep refreshing dates so the domain stays alive.
+2. File the request with every removed URL (a round takes a week or more).
+3. Expect a shadow after it is lifted (a manual penalty can weigh for years); keep refreshing dates so the domain stays alive.
 
 ### 13.3 The recovery ladder for a site that was hit
 
@@ -512,15 +513,15 @@ Assume a sitewide helpful-content or core hit is permanent; never buy a $5,000 t
 
 1. Wait 1 to 2 weeks after the rollout; after a spam hit, prune deadwood without traffic.
 2. A dip that is not a wipe-out: keep the monthly refresh and drip 5 branded home page niche edits a month for 5 months (real recovery climbs slowly).
-3. **The migration move (80 to 90% recovery):** move only the pages that used to rank, 1:1, to a clean aged domain; take the old domain out with Search Console's removals and noindex; update the dates; no 301. Risk: high, the playbook's own last resorts start here.
-4. **The Hail Mary canonical ladder:** stop links and click work; a cross-domain canonical from the formerly ranking pages alone, A to B (an aged domain with authority); if B is hit, 301 B to C; if C dies, give up and rebuild on a clean exact-match domain D with lightly rewritten copy and clean links. Risk: very high (the playbook calls it a Hail Mary).
+3. **The migration move:** move only the pages that used to rank, 1:1, to a clean aged domain; take the old domain out with Search Console's removals and noindex; update the dates; no 301. Risk: high; the last resorts start here.
+4. **The Hail Mary canonical ladder:** stop links and click work; a cross-domain canonical from the formerly ranking pages alone, A to B (an aged domain with authority); if B is hit, 301 B to C; if C dies, give up and rebuild on a clean exact-match domain D with lightly rewritten copy and clean links. Risk: very high.
 5. **Portfolio rule:** no single site, client or programme over 50% of revenue.
 
 `plan_actions` with `operator_sets` recovery puts this ladder on the action list, each step with its risk label.
 
 ### 13.4 Footprints
 
-Never show live money URLs, profiles or winning parasites in public: rivals' spam reports bring manual actions fast. Left out of this skill: separate accounts reached through a VPN, and one Cloudflare account per domain to hide a network; they exist to hide who owns a set of sites.
+Never show live money URLs, profiles or winning parasites in public: rivals' spam reports bring manual actions fast. Not how we work: separate accounts reached through a VPN, and one Cloudflare account per domain to hide a network; they exist to hide who owns a set of sites.
 
 ## 14. 30/60/90-day tracks
 
@@ -548,22 +549,22 @@ Never show live money URLs, profiles or winning parasites in public: rivals' spa
 | Old habit (2022-2024) | Rule now | Why |
 |---|---|---|
 | Topical authority hardly matters beside links | Specialise, and domain authority breaks every tie | The December 2025 core update hit generalists; AI made prose cheap |
-| 100 to 2,000 AI posts a month across sites | About one edited post a day on money sites (one a week on a new one) | Mass AI lifts for 3 to 6 months, then a permanent sitewide classifier |
-| Koala-style wrappers and Surfer SEO | Frontier models (Claude Code) and NeuronWriter | The same output without $400 to $500 a month of tools |
+| 100 to 2,000 AI posts a month across sites | About one edited post a day on money sites (one a week on a new one) | Mass AI can lift for a few months, then risks a lasting sitewide hit |
+| Koala-style wrappers and Surfer SEO | Frontier models (Claude Code) and NeuronWriter | The same output with fewer paid tools |
 | Own-site "best X" lists win in Google AI | Independent high-DR lists on other sites win | Google AI removed self-promotion in late November 2025 |
 | "best X" always needs a blog list | Look at the SERP: specialist collections often beat publishers | Google moved commercial "best of" intent toward brands and stores |
-| 80/20 links early, 10% exact anchors | 100% home page, brand or bare, months 1 to 9 (80/20 after); exact 5% or less | Exact anchors and early inner-page links are the second cause of penalties |
-| Proxy CTR always on, Search and Maps | The halved formula (1 a day when unsure) and BrowserBlast; no proxy CTR on Maps | Proxy CTR stopped moving Maps and gets local profiles suspended |
+| 80/20 links early, 10% exact anchors | 100% home page, brand or bare, months 1 to 9 (80/20 after); exact 5% or less | Exact anchors and early inner-page links invite penalties |
+| Proxy CTR always on, Search and Maps | The halved formula (1 a day when unsure); no proxy CTR on Maps | Proxy CTR stopped moving Maps and gets local profiles suspended |
 | Reviews matter little; citations rank 90% of Maps | Reviews lead (30-day velocity, words); citations are the foundation | Fresh review profiles beat larger stale leaders |
-| Organic rank and rent is easy money | Organic-only is 90% gone; a profile is required, or build directories | The pack (60-70%) and ads (25%) leave little below |
+| Organic rank and rent is easy money | Organic-only hardly works; a profile is required, or build directories | The pack and the ads leave little below |
 | Upvotes at once and direct affiliate links on Reddit | An unlinked brand mention; Facebook groups and YouTube are easier | Instant removals, stricter moderation |
-| Amazon on Google is links and 3 to 4 months of waiting | 10 to 100 exact niche edits, 2 to 4 weeks, click work, tiers, simmer 2 to 3 months | The hit rate rose from 60-80% to 90%+ |
-| IndexMeNow or the Indexing API | IndexChex or SpeedyIndex and the footer crawler trap | The API crackdown of September 2024; a far lower cost per indexed link |
+| Amazon on Google is links and 3 to 4 months of waiting | 10 to 100 exact niche edits, 2 to 4 weeks, click work, tiers, simmer 2 to 3 months | Links alone take longer and stall more often |
+| IndexMeNow or the Indexing API | A bot indexer and the footer crawler trap | The API crackdown of September 2024 |
 | Edit everything after a core-update drop | Sit on your hands 1 to 2 weeks until the rollout ends | Untouched sites come back; panic edits start a new evaluation |
 
 ## 16. Scripts and templates
 
-Our own versions, in this skill's folder. Each reads public pages or your own files and changes nothing.
+In this skill's folder. Each reads public pages or your own files and changes nothing.
 
 - scripts/internal-link-graph.mjs: reads a live site through its sitemap and counts, per page, the links inside the body text from other pages (menu, header and footer left out), the click depth from the home page and whether a money page gets a link in the upper 40%. Lists orphan money pages (under 3). Run: node internal-link-graph.mjs https://example.com > link-graph.json
 - scripts/upper-40-check.sh: for Markdown or MDX posts, where the first money link sits as a share of the text, PASS at 40% or higher up. Run: sh upper-40-check.sh content/blog/*.mdx
@@ -589,13 +590,5 @@ The audit prompt asks for: the site read live (robots.txt, the crawlers' status,
 - [ ] Local: a visible central profile, 10 to 30 reviews a month, indexed citations and the footer page, the service-by-city matrix, grids on the same day during opening hours.
 - [ ] Store: facets noindex before Disallow, the three-product gate, Merchant Center in step, Amazon page-1 qualification checked.
 - [ ] Check dates booked (18 hours to 6 days for indexing, days for on-page, 2 to 4 weeks for links, 2 weeks for AI) and the starting places written down.
-
-## 18. The author's stack
-
-The playbook closes with the products of its author, Jacky Chou, and his company Indexsy. Named here as the source names them, not as Rank By AI's advice; several sell the same outcome as Rank By AI's AI Boost.
-
-- Done-for-you services (indexsy.com): BrowserBlast (search sessions for places 2 to 30), LLM Blast (a one-time push to be named in AI answers), LLM listicle guest posts, niche edits, local guest posts, local PBN citations, a full SEO audit, NoCall SEO (monthly done-for-you work).
-- Software: LocalRank (local grids, reviews, citations), LocalSEO.to (local tools, one-time price), Looker.so (rank tracking and reports), Trackings.ai (AI answer tracking), IndexChex (indexing and index checks), CTR Software (self-serve click campaigns; size them with 7.1), WebDesign.so (local businesses without a site), Ranktack (an SEO agent), SimpleHost.so (WordPress hosting), Token Broker (model inference for programmatic work).
-- Community and reading: Advise.so, Local Rank Academy, Marketing Letter, jackychou.com.
 
 The tools of this skill: [Rank By AI MCP](https://rankbyai.live/mcp?ref=skill&utm_source=github&utm_medium=skill&utm_campaign=RB013)

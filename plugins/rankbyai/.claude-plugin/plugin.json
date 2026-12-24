@@ -1,7 +1,7 @@
 {
   "name": "rankbyai",
   "displayName": "Rank By AI",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Measure whether ChatGPT, Perplexity and Gemini name a local business, see which sites their answers cite, and plan the work: site fixes, listings and pages, with counts each month.",
   "author": {
     "name": "Rank By AI",

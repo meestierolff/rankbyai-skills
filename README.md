@@ -114,7 +114,7 @@ Options everywhere: `--lang en|nl` (the report’s language), `--audience owner|
 | [`local-sources`](plugins/rankbyai/skills/local-sources/SKILL.md) | Gets you onto the directories, lists, review sites and forums the answers cite, and records the proof |
 | [`daily-article`](plugins/rankbyai/skills/daily-article/SKILL.md) | The day’s page for a search the site nearly wins, as a draft in your own website system |
 | [`study-cascade`](plugins/rankbyai/skills/study-cascade/SKILL.md) | One study as six drafts: blog, docs page, YouTube script, LinkedIn, Facebook and X |
-| [`jacky-chou-seo-ai-playbook`](plugins/rankbyai/skills/jacky-chou-seo-ai-playbook/SKILL.md) | Jacky Chou’s SEO playbook in our own words, with a risk level per tactic and the tool that does the work |
+| [`rankbyai-operator-playbook`](plugins/rankbyai/skills/rankbyai-operator-playbook/SKILL.md) | How Rank By AI works a site, step by step, with a risk level per tactic and the tool that does the work |
 | [`monthly-report`](plugins/rankbyai/skills/monthly-report/SKILL.md) | The month’s report from stored counts and the work done |
 
 ## Layout

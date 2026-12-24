@@ -40,10 +40,9 @@ async function allReports() {
 
 /**
  * The operator playbook skill is a reference for SEO work, not copy that speaks to buyers: its search formats and
- * thresholds need "best", "first", "only" and percentages, and it credits its author's company and names the backlink
- * tool its script runs on. It keeps the rules on keys, personal data and the old brand (as in the app repo's plugin test).
+ * thresholds need "best", "first", "only" and percentages, and it names the backlink tool its script runs on. It keeps the rules on keys, personal data and the old brand (as in the app repo's plugin test).
  */
-const PLAYBOOK_DIR = 'plugins/rankbyai/skills/jacky-chou-seo-ai-playbook/';
+const PLAYBOOK_DIR = 'plugins/rankbyai/skills/rankbyai-operator-playbook/';
 
 /** The text our own copy lives in: READMEs, skills, the script's sentences and the sample outputs. */
 function copyFiles() {

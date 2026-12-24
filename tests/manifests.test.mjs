@@ -14,9 +14,9 @@ const isDir = (p) => existsSync(p) && statSync(p).isDirectory();
 const FREE_SKILLS = ['ai-visibility-weekly-system', 'buyer-questions', 'citation-index-lookup', 'local-aeo-audit', 'local-business-page', 'social-corroboration-check'];
 /** The free skills that run scripts/rankbyai.mjs. The social check reads pages the script refuses on purpose, so its agent uses curl. */
 const SCRIPT_SKILLS = FREE_SKILLS.filter((s) => s !== 'social-corroboration-check');
-const CONNECTOR_SKILLS = ['ai-boost-loop', 'ai-visibility-audit', 'daily-article', 'jacky-chou-seo-ai-playbook', 'local-sources', 'monthly-report', 'rankbyai-setup', 'study-cascade', 'weekly-prompt-panel'];
+const CONNECTOR_SKILLS = ['ai-boost-loop', 'ai-visibility-audit', 'daily-article', 'local-sources', 'monthly-report', 'rankbyai-operator-playbook', 'rankbyai-setup', 'study-cascade', 'weekly-prompt-panel'];
 /** One campaign per skill of block 15.4, so a visit says which skill it came from. */
-const CAMPAIGNS = { 'ai-visibility-weekly-system': 'RB010', 'social-corroboration-check': 'RB011', 'ai-boost-loop': 'RB012', 'jacky-chou-seo-ai-playbook': 'RB013', 'weekly-prompt-panel': 'RB014', 'study-cascade': 'RB015' };
+const CAMPAIGNS = { 'ai-visibility-weekly-system': 'RB010', 'social-corroboration-check': 'RB011', 'ai-boost-loop': 'RB012', 'rankbyai-operator-playbook': 'RB013', 'weekly-prompt-panel': 'RB014', 'study-cascade': 'RB015' };
 const KEBAB = /^[a-z0-9]+(?:[-.][a-z0-9]+)*$/;
 
 /** The folder a relative source points at, checked to stay inside the repo. */
