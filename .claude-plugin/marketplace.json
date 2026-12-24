@@ -1,6 +1,6 @@
 {
   "name": "rankbyai",
-  "description": "Open skills for getting a local business named in AI answers: four free skills with no account and no key, and the Rank By AI connector for those with an account.",
+  "description": "Open skills for getting a local business named in AI answers: six free skills with no account and no key, and the Rank By AI connector for those with an account.",
   "owner": {
     "name": "Rank By AI",
     "url": "https://rankbyai.live"
@@ -9,14 +9,14 @@
     {
       "name": "rankbyai-skills",
       "source": "./",
-      "description": "Four free skills for a local business and AI answers, with no account and no key: where answers look for a trade in a place (counts from a public citation index, with its date), a check of the site, the questions buyers ask, and page drafts.",
+      "description": "Six free skills for a local business and AI answers, with no account and no key: where answers look for a trade in a place (counts from a public citation index, with its date), a check of the site, the questions buyers ask, page drafts, a weekly routine to count by hand how often you are named, and a check of your social profile links.",
       "category": "productivity",
       "tags": ["local-seo", "ai-visibility", "free", "no-key"]
     },
     {
       "name": "rankbyai",
       "source": "./plugins/rankbyai",
-      "description": "The Rank By AI MCP connector and its five skills: measure the AI answers, work the sources, write the pages and report each month. Needs a Rank By AI account.",
+      "description": "The Rank By AI MCP connector and its nine skills: measure the AI answers, ask your questions every week, work the sources, write the pages, turn a study into drafts and report each month. Needs a Rank By AI account.",
       "category": "productivity",
       "tags": ["local-seo", "ai-visibility", "mcp"]
     }

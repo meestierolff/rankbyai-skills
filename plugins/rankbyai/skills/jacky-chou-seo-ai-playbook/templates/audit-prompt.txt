@@ -1,0 +1,11 @@
+Audit <domain> with the SEO operator playbook (Rank By AI's jacky-chou-seo-ai-playbook skill).
+Read the live site: robots.txt, the status for Googlebot, Bingbot, OAI-SearchBot and PerplexityBot, a made-up address,
+canonicals, one h1, pricing and menu in the server HTML. With Rank By AI connected: check_site, then get_site_check.
+Never write "likely" or "not verified": say what was read, and what timed out.
+Give, in this order:
+1. One plain verdict that names the bottleneck. No score out of 100.
+2. The ten-row scorecard: check, PASS / FAIL / NOT MEASURED, the fix.
+3. The fatal, revenue, compounding and fluff tables, ordered by what they cost in revenue.
+4. A map of keywords to page types, with the missing collections, service-area pages and /vs/ pages.
+5. The top ten almost-there and internal-link fixes (a link in the upper 40% of the text).
+6. A 30/60/90-day plan: links by the domain's age, indexing, and AI search (ChatGPT, AI Overviews).

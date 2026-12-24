@@ -1,0 +1,26 @@
+<!-- The name, address and phone block with the profile's own map embed and LocalBusiness markup (operator playbook 10.3).
+     Paste the exact profile name, street, phone and canonical URL, the same everywhere. -->
+<section class="nap-block">
+  <h3>[Exact business name as on the profile]</h3>
+  <p>[Street and number], [Postcode] [City], [Region], [Country]</p>
+  <p>Phone: <a href="tel:[the phone in international form, digits only]">[local phone]</a> | Website: <a href="https://brand.example/">https://brand.example/</a></p>
+  <iframe src="https://www.google.com/maps/embed?pb=[the profile's own embed id]" width="600" height="350" style="border:0" loading="lazy" title="[Business name] on Google Maps"></iframe>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "[Exact business name as on the profile]",
+  "url": "https://brand.example/",
+  "telephone": "[the phone in international form, as +31 and the digits]",
+  "priceRange": "[€€]",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "[Street and number]",
+    "addressLocality": "[City]",
+    "addressRegion": "[Region]",
+    "postalCode": "[Postcode]",
+    "addressCountry": "[NL]"
+  }
+}
+</script>

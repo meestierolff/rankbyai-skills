@@ -2,7 +2,20 @@
   "mcpServers": {
     "rankbyai": {
       "type": "http",
-      "url": "https://rankbyai.live/api/mcp"
+      "url": "https://rankbyai.live/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://rankbyai.live/oauth/authorize",
+            "tokenUrl": "https://rankbyai.live/api/oauth/token",
+            "registrationUrl": "https://rankbyai.live/api/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

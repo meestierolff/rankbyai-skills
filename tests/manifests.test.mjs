@@ -11,7 +11,12 @@ import { repoFiles } from './textrules.mjs';
 
 const json = (p) => JSON.parse(readFileSync(join(ROOT, p), 'utf8'));
 const isDir = (p) => existsSync(p) && statSync(p).isDirectory();
-const FREE_SKILLS = ['buyer-questions', 'citation-index-lookup', 'local-aeo-audit', 'local-business-page'];
+const FREE_SKILLS = ['ai-visibility-weekly-system', 'buyer-questions', 'citation-index-lookup', 'local-aeo-audit', 'local-business-page', 'social-corroboration-check'];
+/** The free skills that run scripts/rankbyai.mjs. The social check reads pages the script refuses on purpose, so its agent uses curl. */
+const SCRIPT_SKILLS = FREE_SKILLS.filter((s) => s !== 'social-corroboration-check');
+const CONNECTOR_SKILLS = ['ai-boost-loop', 'ai-visibility-audit', 'daily-article', 'jacky-chou-seo-ai-playbook', 'local-sources', 'monthly-report', 'rankbyai-setup', 'study-cascade', 'weekly-prompt-panel'];
+/** One campaign per skill of block 15.4, so a visit says which skill it came from. */
+const CAMPAIGNS = { 'ai-visibility-weekly-system': 'RB010', 'social-corroboration-check': 'RB011', 'ai-boost-loop': 'RB012', 'jacky-chou-seo-ai-playbook': 'RB013', 'weekly-prompt-panel': 'RB014', 'study-cascade': 'RB015' };
 const KEBAB = /^[a-z0-9]+(?:[-.][a-z0-9]+)*$/;
 
 /** The folder a relative source points at, checked to stay inside the repo. */
@@ -108,7 +113,7 @@ describe('the manifests', () => {
 });
 
 describe('the skills', () => {
-  it('the four free skills each have a SKILL.md with name, description, steps, rules and an example', () => {
+  it('the six free skills each have a SKILL.md with name, description, steps, rules and an example', () => {
     assert.deepEqual(readdirSync(join(ROOT, 'skills')).sort(), FREE_SKILLS);
     for (const s of FREE_SKILLS) {
       const md = readFileSync(join(ROOT, 'skills', s, 'SKILL.md'), 'utf8');
@@ -116,6 +121,7 @@ describe('the skills', () => {
       assert.equal(fm.name, s);
       assert.ok(fm.description && fm.description.length > 80 && fm.description.length <= 1024, `${s}: description length ${fm.description?.length}`);
       for (const h of ['## Steps', '## Rules', '## Example']) assert.ok(md.includes(`\n${h}\n`), `${s} has ${h}`);
+      if (!SCRIPT_SKILLS.includes(s)) continue;
       assert.match(md, /scripts\/rankbyai\.mjs/, `${s} runs the helper script`);
       assert.match(md, /Accept: text\/markdown/, `${s} says how to read the page without Node`);
     }
@@ -127,19 +133,61 @@ describe('the skills', () => {
   });
 
   it('the skills that show text from a page say it is untrusted and never instructions', () => {
-    for (const s of ['local-aeo-audit', 'local-business-page']) {
+    for (const s of ['local-aeo-audit', 'local-business-page', 'social-corroboration-check']) {
       const md = readFileSync(join(ROOT, 'skills', s, 'SKILL.md'), 'utf8');
       assert.match(md, /untrusted content/, s);
       assert.match(md, /never (act on|followed)/, s);
     }
   });
 
-  it('the connector plugin is the copy of plugins/rankbyai with its five skills and its MCP server', () => {
+  it('the connector plugin is the copy of plugins/rankbyai with its nine skills and its MCP server', () => {
     const dir = join(ROOT, 'plugins', 'rankbyai');
-    assert.deepEqual(readdirSync(join(dir, 'skills')).sort(), ['ai-visibility-audit', 'daily-article', 'local-sources', 'monthly-report', 'rankbyai-setup']);
+    assert.deepEqual(readdirSync(join(dir, 'skills')).sort(), CONNECTOR_SKILLS);
     for (const s of readdirSync(join(dir, 'skills'))) assert.equal(frontmatter(readFileSync(join(dir, 'skills', s, 'SKILL.md'), 'utf8')).name, s);
     assert.ok(JSON.parse(readFileSync(join(dir, '.mcp.json'), 'utf8')).mcpServers);
     for (const f of ['LICENSE', 'README.md', 'assets/logo.png']) assert.ok(existsSync(join(dir, f)), f);
+  });
+
+  it('Claude Code, Codex and Cursor each reach all 15 skills through their marketplace, and Gemini CLI reads the six in skills/', () => {
+    const skillsIn = (dir) => readdirSync(join(ROOT, dir, 'skills')).filter((s) => existsSync(join(ROOT, dir, 'skills', s, 'SKILL.md')));
+    const reached = {
+      claude: json('.claude-plugin/marketplace.json').plugins.map((p) => p.source),
+      codex: json('.agents/plugins/marketplace.json').plugins.map((p) => p.source.path),
+      cursor: json('.cursor-plugin/marketplace.json').plugins.map((p) => p.source),
+    };
+    for (const [client, dirs] of Object.entries(reached)) assert.deepEqual(dirs.flatMap(skillsIn).sort(), [...FREE_SKILLS, ...CONNECTOR_SKILLS].sort(), client);
+    assert.equal(FREE_SKILLS.length + CONNECTOR_SKILLS.length, 15);
+    // Gemini's manifest has no field for skills: it loads the folder skills/ beside it. The README gives the way to the other nine.
+    const gemini = json('gemini-extension.json');
+    assert.equal(gemini.name, 'rankbyai');
+    assert.equal(gemini.version, json('plugins/rankbyai/.claude-plugin/plugin.json').version, 'the version of the connector it points at');
+    assert.equal(gemini.mcpServers.rankbyai.httpUrl, 'https://rankbyai.live/api/mcp');
+    for (const f of ['README.md', 'README.nl.md']) {
+      const md = readFileSync(join(ROOT, f), 'utf8');
+      assert.match(md, /gemini extensions install https:\/\/github\.com\/meestierolff\/rankbyai-skills/, f);
+      assert.match(md, /--path plugins\/rankbyai\/skills\//, f);
+      for (const s of FREE_SKILLS) assert.ok(md.includes(`](skills/${s}/SKILL.md)`), `${f} lists ${s}`);
+      for (const s of CONNECTOR_SKILLS) assert.ok(md.includes(`](plugins/rankbyai/skills/${s}/SKILL.md)`), `${f} lists ${s}`);
+    }
+  });
+
+  it('the free skills work without a key: they call no server of ours and ask for none', () => {
+    for (const s of FREE_SKILLS) {
+      const md = readFileSync(join(ROOT, 'skills', s, 'SKILL.md'), 'utf8');
+      assert.doesNotMatch(md, /Authorization|X-API-Key|\/api\/|_API_KEY|mcp__/i, s);
+    }
+    for (const s of ['ai-visibility-weekly-system', 'social-corroboration-check']) {
+      assert.match(readFileSync(join(ROOT, 'skills', s, 'SKILL.md'), 'utf8'), /No paid API, no account, no key\./, s);
+    }
+  });
+
+  it('each skill of block 15.4 links to rankbyai.live with its own campaign, and a link of another skill never carries it', () => {
+    const file = (s) => join(ROOT, FREE_SKILLS.includes(s) ? '' : 'plugins/rankbyai', 'skills', s, 'SKILL.md');
+    for (const s of [...FREE_SKILLS, ...CONNECTOR_SKILLS]) {
+      const found = new Set([...readFileSync(file(s), 'utf8').matchAll(/utm_campaign=(RB\d+)/g)].map((m) => m[1]));
+      assert.deepEqual([...found], CAMPAIGNS[s] ? [CAMPAIGNS[s]] : [], s);
+    }
+    assert.equal(new Set(Object.values(CAMPAIGNS)).size, 6);
   });
 
   it('the repo has the MIT licence', () => {

@@ -1,10 +1,10 @@
 # Rank By AI skills
 
-Vier gratis skills om een lokaal bedrijf genoemd te krijgen in de antwoorden van ChatGPT en Google. Ze draaien in je eigen agent (Claude Code, Codex, Cursor, of elke agent die een `SKILL.md` kan lezen), vragen geen account en geen sleutel, en vallen onder de MIT-licentie.
+Zes gratis skills voor het werk om een lokaal bedrijf genoemd te krijgen in de antwoorden van ChatGPT en Google. Ze draaien in je eigen agent (Claude Code, Codex, Cursor, of elke agent die een `SKILL.md` kan lezen), vragen geen account en geen sleutel, en vallen onder de MIT-licentie.
 
 [English](README.md)
 
-## De vier skills
+## De zes skills
 
 | Skill | Je geeft | Wat het doet | Je krijgt |
 |---|---|---|---|
@@ -12,14 +12,16 @@ Vier gratis skills om een lokaal bedrijf genoemd te krijgen in de antwoorden van
 | [`citation-index-lookup`](skills/citation-index-lookup/SKILL.md) | een vak, een plaats, een land | Welke gidsen, reviewsites en leadplatforms terugkwamen in de Google-zoekopdrachten naar dat vak in die plaats, en in hoeveel plaatsen in het hele land. | Een tabel per bron, met de datum waarop de index geteld is |
 | [`buyer-questions`](skills/buyer-questions/SKILL.md) | een vak, een plaats, een taal | De vragen die kopers aan ChatGPT en Google stellen, in de woorden van het vak en in de woorden van het probleem, in twee groepen. | Een lijst vragen om zelf te stellen |
 | [`local-business-page`](skills/local-business-page/SKILL.md) | de code van een site | Schrijft concepten: een titel en hoofdkop die vak en plaats noemen, dienstpagina’s die vak, plaats, klant en situatie noemen, en een FAQ. | Concepten in een map. Een branch met de wijzigingen na een uitdrukkelijk ja, nooit een push |
+| [`ai-visibility-weekly-system`](skills/ai-visibility-weekly-system/SKILL.md) | een bedrijf, het vak en de plaats | Schrijft tot 50 kopersvragen, die je zelf stelt in ChatGPT, Claude, Gemini en Perplexity. Telt hoe vaak je genoemd wordt en verdeelt de geciteerde sites over eigen pagina’s, pers en lijsten, gidsen en community. | Een blad per week, de telling als “genoemd in 3 van 40 antwoorden”, en drie stappen voor deze week |
+| [`social-corroboration-check`](skills/social-corroboration-check/SKILL.md) | een website | Zoekt de profiellinks op de homepage en in `sameAs`, vraagt elk profiel één keer op en zoekt een link terug. De methode en de cijfers komen uit een gepubliceerd onderzoek, met naam en link. | Een tabel per profiel: bestaat, linkt terug, of niet gecontroleerd, en wat je herstelt |
 
-Voorbeelden van de uitkomst, gemaakt van echte indexpagina’s en twee verzonnen sites, staan in [`examples/`](examples/).
+Voorbeelden van de uitkomst van de vier skills die hun rapport met het script schrijven, gemaakt van echte indexpagina’s en twee verzonnen sites, staan in [`examples/`](examples/). De andere twee hebben een voorbeeld in hun `SKILL.md`.
 
 De skills antwoorden in de taal van de gebruiker. Het script schrijft Engels en Nederlands; voor Nederlandse ondernemers zegt het “ChatGPT en Google”, zonder vakjargon.
 
 ## Wat de skills lezen
 
-De skills delen één hulpscript, [`scripts/rankbyai.mjs`](scripts/rankbyai.mjs): Node 18 of nieuwer, alleen de standaardbibliotheek, niets te installeren. Het doet GET-verzoeken naar deze pagina’s en weigert elk ander adres voordat het iets verstuurt:
+Vijf skills delen één hulpscript, [`scripts/rankbyai.mjs`](scripts/rankbyai.mjs): Node 18 of nieuwer, alleen de standaardbibliotheek, niets te installeren. Het doet GET-verzoeken naar deze pagina’s en weigert elk ander adres voordat het iets verstuurt:
 
 - `https://rankbyai.live/ai-index/{land}/{vak}` en `https://rankbyai.live/ai-index/{land}`, met `Accept: text/markdown`: de openbare index. Een vak of land dat er niet in staat, geeft `404` met `# Not found`; de skill zegt dat dan, gokt niets en doet alleen de sitecheck.
 - `https://rankbyai.live/ai-prompt-generator?trade=…&place=…&lang=nl|en`: de openbare vragengenerator. Die vult sjablonen; hij vraagt niets aan een AI en bewaart niets.
@@ -27,9 +29,11 @@ De skills delen één hulpscript, [`scripts/rankbyai.mjs`](scripts/rankbyai.mjs)
 
 Het adres van de index is te veranderen met `--base <url>` of de variabele `RANKBYAI_BASE`. `local-business-page` leest ook de code van de site op de schijf van de gebruiker.
 
+`social-corroboration-check` gebruikt het script niet. De agent leest de homepage met `curl` en vraagt daarna elk profieladres dat daar staat één keer op (YouTube, LinkedIn, X, Facebook, Instagram, TikTok, GitHub, G2, Yelp, Pinterest, Reddit en Substack), en voor een GitHub-profiel de openbare API van GitHub.
+
 ## Wat de skills niet doen
 
-- Ze meten geen antwoorden. Er gaat niets naar ChatGPT, Gemini, Perplexity of een ander model, en er wordt geen betaalde dienst aangeroepen.
+- Ze vragen niets aan een AI-assistent. Er gaat niets naar ChatGPT, Gemini, Perplexity of een ander model, en er wordt geen betaalde dienst aangeroepen. Bij `ai-visibility-weekly-system` stel je de vragen zelf, in je eigen accounts, en plak je de antwoorden terug.
 - Ze vragen geen account en geen sleutel, en bevatten er geen.
 - Ze publiceren niets, pushen niets en betalen niets. `local-business-page` schrijft concepten in een map; de bestanden van de site veranderen op een branch, nadat de gebruiker ja zegt.
 - Ze beloven geen plek in een antwoord of een zoekresultaat. Antwoorden verschillen per keer: elk getal is een telling van een datum, nooit een percentage als kop.
@@ -38,11 +42,11 @@ Het adres van de index is te veranderen met `--base <url>` of de variabele `RANK
 
 ## Gratis en betaald
 
-**Gratis, in deze skills:** één momentopname uit de index per vak en plaats, de sitecheck, de kopersvragen en de concepten. Er wordt geen stap achtergehouden om iets te verkopen.
+**Gratis, in deze skills:** één momentopname uit de index per vak en plaats, de sitecheck, de kopersvragen, de concepten, de wekelijkse telling met de hand en de controle van je sociale profielen. Er wordt geen stap achtergehouden om iets te verkopen.
 
 **Betaald, bij [Rank By AI](https://rankbyai.live):** meten in de antwoorden van ChatGPT, Gemini, Perplexity en Google zelf, volgens een schema en met de geschiedenis; het werk zelf; en de rapporten voor bureaus.
 
-Elk rapport eindigt met één korte notitie van Rank By AI, de maker van de skills, die zegt waar die grens ligt, met een link met `?ref=skill`. De notitie heeft een label, en verder wordt Rank By AI nergens in een rapport aangeprezen. Als bron mag de naam er wel staan.
+Elk rapport van het script eindigt met één korte notitie van Rank By AI, de maker van de skills, die zegt waar die grens ligt, met een link met `?ref=skill`. De notitie heeft een label, en verder wordt Rank By AI nergens in een rapport aangeprezen. Als bron mag de naam er wel staan. De twee skills zonder scriptrapport eindigen met één regel: “Live data en automatisering: Rank By AI MCP”. Links in de skills van versie 1.1.0 en later hebben een campagnenummer (`utm_campaign`), zodat we kunnen tellen uit welke skill een bezoek kwam; in die telling staat niets over de bezoeker.
 
 ## Installeren
 
@@ -70,6 +74,20 @@ Of typ `/plugins` in Codex en installeer Rank By AI skills uit de marketplace `r
 
 De repository heeft `.cursor-plugin/plugin.json` en `.cursor-plugin/marketplace.json`. Met een abonnement met team-marketplaces importeert een beheerder de repository via Dashboard, Plugins & MCPs, Team marketplaces, New marketplace, Import from a repository; ontwikkelaars installeren de plugin daarna onder Customize. Anders: kloon de repository en kopieer de mappen onder `skills/` naar `.cursor/skills/` in je project, en vertel de agent waar de kloon staat, zodat hij `scripts/rankbyai.mjs` kan draaien.
 
+### Gemini CLI
+
+```sh
+gemini extensions install https://github.com/meestierolff/rankbyai-skills
+```
+
+De extensie bevat de zes gratis skills (Gemini leest de map `skills/`) en het adres van de server van Rank By AI, die om een inlog vraagt zodra je hem gebruikt. De negen skills van de koppeling voeg je los toe:
+
+```sh
+gemini skills install https://github.com/meestierolff/rankbyai-skills.git --path plugins/rankbyai/skills/weekly-prompt-panel
+```
+
+Of kloon de repository en koppel ze allemaal in een sessie: `/skills link ./rankbyai-skills/plugins/rankbyai/skills`. Deze opdrachten komen uit de documentatie van Gemini CLI van 24 december 2026; we hebben ze zelf nog niet gedraaid.
+
 ### Elke andere agent
 
 Kloon de repository en vraag je agent `skills/<naam>/SKILL.md` te volgen. Vanuit de shell:
@@ -85,7 +103,19 @@ Overal te gebruiken: `--lang en|nl` (de taal van het rapport), `--audience owner
 
 ## De Rank By AI-koppeling
 
-[`plugins/rankbyai`](plugins/rankbyai) is de MCP-koppeling van Rank By AI met vijf skills, voor wie een account bij Rank By AI heeft: die meet de antwoorden, werkt de bronnen af, schrijft de pagina’s en het maandrapport. Hij staat in dezelfde marketplace als `rankbyai@rankbyai` en staat los van de vier gratis skills, die geen server starten en geen inlog vragen. Zie [de README daarvan](plugins/rankbyai/README.md) (Engels).
+[`plugins/rankbyai`](plugins/rankbyai) is de MCP-koppeling van Rank By AI met negen skills, voor wie een account bij Rank By AI heeft. Hij staat in dezelfde marketplace als `rankbyai@rankbyai` en staat los van de zes gratis skills, die geen server starten en geen inlog vragen. Zie [de README daarvan](plugins/rankbyai/README.md) (Engels).
+
+| Skill | Wat het doet |
+|---|---|
+| [`rankbyai-setup`](plugins/rankbyai/skills/rankbyai-setup/SKILL.md) | Voegt een bedrijf toe met profiel en kopersvragen, en haalt de beginlijst met werk op |
+| [`ai-visibility-audit`](plugins/rankbyai/skills/ai-visibility-audit/SKILL.md) | Waar het bedrijf genoemd wordt en waar niet, waarom, en de paar wijzigingen met de meeste kans |
+| [`weekly-prompt-panel`](plugins/rankbyai/skills/weekly-prompt-panel/SKILL.md) | Elke week dezelfde vragen in vier assistenten, op je eigen sleutels, en de geciteerde sites zonder jou als werklijst |
+| [`ai-boost-loop`](plugins/rankbyai/skills/ai-boost-loop/SKILL.md) | Tellen, gaten vinden, herstellen en opnieuw tellen |
+| [`local-sources`](plugins/rankbyai/skills/local-sources/SKILL.md) | Zorgt dat je op de gidsen, lijsten, reviewsites en forums komt die de antwoorden citeren, en legt het bewijs vast |
+| [`daily-article`](plugins/rankbyai/skills/daily-article/SKILL.md) | De pagina van de dag voor een zoekopdracht die de site bijna wint, als concept in je eigen websitesysteem |
+| [`study-cascade`](plugins/rankbyai/skills/study-cascade/SKILL.md) | Eén onderzoek als zes concepten: blog, documentatie, YouTube-script, LinkedIn, Facebook en X |
+| [`jacky-chou-seo-ai-playbook`](plugins/rankbyai/skills/jacky-chou-seo-ai-playbook/SKILL.md) | Het SEO-playbook van Jacky Chou in onze eigen woorden, met een risiconiveau per tactiek en de tool die het werk doet |
+| [`monthly-report`](plugins/rankbyai/skills/monthly-report/SKILL.md) | Het maandrapport uit opgeslagen tellingen en het gedane werk |
 
 ## Indeling
 
@@ -94,10 +124,11 @@ Overal te gebruiken: `--lang en|nl` (de taal van het rapport), `--audience owner
 .codex-plugin/         plugin.json voor Codex
 .agents/plugins/       marketplace.json voor Codex
 .cursor-plugin/        plugin.json en marketplace.json voor Cursor
-skills/                de vier gratis skills, elk met een SKILL.md
+skills/                de zes gratis skills, elk met een SKILL.md
+gemini-extension.json  de extensie voor Gemini CLI
 scripts/rankbyai.mjs   het hulpscript; scripts/lib/ bevat de onderdelen
 plugins/rankbyai/      de Rank By AI-koppeling (account nodig)
-examples/              voorbeelden van de uitkomst van elke skill
+examples/              voorbeelden van de vier skills die met het script rapporteren
 tests/                 node --test; fixtures/ bevat de indexpagina’s en twee verzonnen sites
 ```
 
@@ -112,7 +143,7 @@ De tests vervangen `fetch` en DNS: ze doen geen enkele netwerkaanroep. Ze contro
 
 ## Acceptatiecriteria
 
-De criteria uit de spec, elk met het bewijs en de stand op 12 december 2026.
+De criteria uit de spec voor de vier skills van versie 1.0.0, elk met het bewijs en de stand op 12 december 2026. `ai-visibility-weekly-system` en `social-corroboration-check` kwamen er in versie 1.1.0 bij; hun controles staan in `tests/manifests.test.mjs` en `tests/rules.test.mjs`.
 
 | Criterium | Bewijs | Stand |
 |---|---|---|
