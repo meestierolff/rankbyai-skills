@@ -21,6 +21,7 @@ This is how Rank By AI works a site: the order of work, the thresholds, the form
 | 6 Indexing | `indexing_ladder` (the five steps for a stuck page, and the Find Us page from your `listings`) |
 | 7.1 CTR arithmetic | `ctr_calculator` (with `monthly_volume`, `position`, `ctr_pct`; or `business_id` and `query` to read the click-through from Search Console) |
 | 8 AI search | `weekly_prompt_panel` (8.2 step 1: the same questions every week, on your own keys), `citation_gap_todo` (the cited sites without you, sorted), `run_measurement`, `get_answers`, `get_visibility`, `list_cited_pages`, `list_cited_sources`, `list_citation_sources`, `get_source_plan`, `plan_source`, `get_perception`, `get_ai_traffic`, `plan_actions` (`operator_sets` citation_ladder: the list ladder as steps), `render_template` (comparison block, /vs/ page, press release), `generate_study_cascade` (one study as six drafts) |
+| 8 Bing, which ChatGPT search leans on | `get_bing_rankings` (`keywords`: your place over one to three checks, on your own DataForSEO login and after a yes to its price), `bing_chatgpt_overlap` (per question: in the Bing top 10, cited by ChatGPT; a correlation, never a promise), `get_bing_index_status` (what Bing knows of the pages that sell), `bing_opportunity_list` (place 4 to 20, with the page to improve) |
 | 9 Reddit and other hosts | `reddit_qualify` (the four gates, a reply checked and kept as a draft with `save`), `plan_actions` (`operator_sets` parasite_board), `get_channel_briefs`, `save_draft` (drafts only) |
 | 10 Local and Maps | `local_check` (NAP against the page's JSON-LD and text, with `profile`; the review benchmark with `reviews`; the citation target with `leader_phone_results` and `population`), `service_city_check` (`pages`), `rank_and_rent` (`monthly_volume`, `order_value`), `run_grid` (the slot of the last grid; `other_slot`), `get_grids`, `plan_actions` (`operator_sets` local_citations), `find_local_businesses`, `update_business_profile` |
 | 11 E-commerce | `store_check` (`url`; `keywords` for the page type of 11.1), `check_site` (Product and Offer markup), `get_site_check`, `plan_actions` (`operator_sets` amazon_on_google) |
@@ -29,7 +30,7 @@ This is how Rank By AI works a site: the order of work, the thresholds, the form
 | 15 What changed | `unslop_check` (its `recency` names an outdated tactic in the text) |
 | 17 Reporting and closing | `draft_report` (`done_checklist`), `create_client_link`, `record_measurement`, `get_visibility` |
 
-What a tool cannot see (backlinks, Merchant Center, a Google Business Profile's back end, live SERPs) the user reads in their own tools; write down where the number came from.
+What a tool cannot see (backlinks, Merchant Center, a Google Business Profile's back end, results pages beyond what `get_bing_rankings` reads) the user reads in their own tools; write down where the number came from.
 
 ## Risk per tactic
 
