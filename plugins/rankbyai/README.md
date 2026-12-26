@@ -5,7 +5,7 @@ Connects your AI assistant to [Rank By AI](https://rankbyai.live), which measure
 The folder holds:
 
 - `.mcp.json`: the Rank By AI MCP server, `https://rankbyai.live/api/mcp` (remote, Streamable HTTP), with its public OAuth addresses for OpenAI's directory. The day you connect it, your client opens a Rank By AI sign-in (OAuth 2.1 with PKCE) and you approve it for your workspace. The plugin stores no keys.
-- Nine skills, each a folder with a `SKILL.md`:
+- Ten skills, each a folder with a `SKILL.md`:
   - `rankbyai-setup`: add a business, its profile and its buyer questions, see the sites AI answers lean on in its town, and get the starting work list.
   - `ai-visibility-audit`: where the business is named and where it is not, why, and the few changes most likely to help.
   - `local-sources`: get onto the directories, lists, review sites and forums the answers cite, and record the proof.
@@ -13,6 +13,7 @@ The folder holds:
   - `monthly-report`: the month's report from stored counts and the work done, for the client page.
   - `weekly-prompt-panel`: the same buyer questions in ChatGPT, Claude, Gemini and Perplexity every week, on your own keys, and the cited sites that miss the business as a to-do list.
   - `ai-boost-loop`: the AI Boost cycle done yourself: count, find the gaps, repair, and count again.
+  - `verify-ai-visibility`: after a change to a site, the site read again as the AI crawlers, the counts beside the ones from before, and a report with PASS, FAIL or NOT MEASURED per check.
   - `study-cascade`: one study as a blog post, a docs page, a YouTube script, LinkedIn, Facebook and X, each a draft with the study's own figures.
   - `rankbyai-operator-playbook`: how Rank By AI works a site, step by step, with a risk level per tactic: the technical and AI-bot gate, the triage and the ten-row scorecard, on-page structure, Search Console workflows, internal links, content pace, links by age, indexing, AI search, Reddit drafts, local, store, migrations and recovery, with the Rank By AI tools for each step. Its `scripts/` and `templates/` folders read public pages or your own files and change nothing.
 - `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json`: the manifests for Claude Code, Codex and Cursor.
@@ -125,6 +126,7 @@ Add `https://rankbyai.live/api/mcp` as a remote server (Streamable HTTP). The cl
 - "Write today's page from my work queue."
 - "Ask my buyer questions in four assistants this week and give me the sites to work on."
 - "Turn this study into posts for my blog, LinkedIn and YouTube."
+- "I changed my site last week. Check that the AI crawlers can read it and show me before and after."
 - "Draft this month's report for my client."
 
 ## Links

@@ -80,7 +80,7 @@ The repository carries `.cursor-plugin/plugin.json` and `.cursor-plugin/marketpl
 gemini extensions install https://github.com/meestierolff/rankbyai-skills
 ```
 
-The extension holds the six free skills (Gemini reads the folder `skills/`) and the address of the Rank By AI server, which asks for a sign-in when you use it. The nine skills of the connector are added one by one:
+The extension holds the six free skills (Gemini reads the folder `skills/`) and the address of the Rank By AI server, which asks for a sign-in when you use it. The ten skills of the connector are added one by one:
 
 ```sh
 gemini skills install https://github.com/meestierolff/rankbyai-skills.git --path plugins/rankbyai/skills/weekly-prompt-panel
@@ -103,7 +103,7 @@ Options everywhere: `--lang en|nl` (the report’s language), `--audience owner|
 
 ## The Rank By AI connector
 
-[`plugins/rankbyai`](plugins/rankbyai) is the Rank By AI MCP connector with its nine skills, for people with a Rank By AI account. It is listed in the same marketplace as `rankbyai@rankbyai` and is separate from the six free skills, which start no server and need no sign-in. See [its README](plugins/rankbyai/README.md).
+[`plugins/rankbyai`](plugins/rankbyai) is the Rank By AI MCP connector with its ten skills, for people with a Rank By AI account. It is listed in the same marketplace as `rankbyai@rankbyai` and is separate from the six free skills, which start no server and need no sign-in. See [its README](plugins/rankbyai/README.md).
 
 | Skill | What it does |
 |---|---|
@@ -111,6 +111,7 @@ Options everywhere: `--lang en|nl` (the report’s language), `--audience owner|
 | [`ai-visibility-audit`](plugins/rankbyai/skills/ai-visibility-audit/SKILL.md) | Where the business is named and where it is not, why, and the few changes most likely to help |
 | [`weekly-prompt-panel`](plugins/rankbyai/skills/weekly-prompt-panel/SKILL.md) | The same questions in four assistants every week, on your own keys, and the cited sites without you as a to-do list |
 | [`ai-boost-loop`](plugins/rankbyai/skills/ai-boost-loop/SKILL.md) | Count, find the gaps, repair, and count again |
+| [`verify-ai-visibility`](plugins/rankbyai/skills/verify-ai-visibility/SKILL.md) | After a change to your site: reads it again as the AI crawlers, sets the counts beside the ones from before, and reports PASS, FAIL or NOT MEASURED per check |
 | [`local-sources`](plugins/rankbyai/skills/local-sources/SKILL.md) | Gets you onto the directories, lists, review sites and forums the answers cite, and records the proof |
 | [`daily-article`](plugins/rankbyai/skills/daily-article/SKILL.md) | The day’s page for a search the site nearly wins, as a draft in your own website system |
 | [`study-cascade`](plugins/rankbyai/skills/study-cascade/SKILL.md) | One study as six drafts: blog, docs page, YouTube script, LinkedIn, Facebook and X |

@@ -80,7 +80,7 @@ De repository heeft `.cursor-plugin/plugin.json` en `.cursor-plugin/marketplace.
 gemini extensions install https://github.com/meestierolff/rankbyai-skills
 ```
 
-De extensie bevat de zes gratis skills (Gemini leest de map `skills/`) en het adres van de server van Rank By AI, die om een inlog vraagt zodra je hem gebruikt. De negen skills van de koppeling voeg je los toe:
+De extensie bevat de zes gratis skills (Gemini leest de map `skills/`) en het adres van de server van Rank By AI, die om een inlog vraagt zodra je hem gebruikt. De tien skills van de koppeling voeg je los toe:
 
 ```sh
 gemini skills install https://github.com/meestierolff/rankbyai-skills.git --path plugins/rankbyai/skills/weekly-prompt-panel
@@ -103,7 +103,7 @@ Overal te gebruiken: `--lang en|nl` (de taal van het rapport), `--audience owner
 
 ## De Rank By AI-koppeling
 
-[`plugins/rankbyai`](plugins/rankbyai) is de MCP-koppeling van Rank By AI met negen skills, voor wie een account bij Rank By AI heeft. Hij staat in dezelfde marketplace als `rankbyai@rankbyai` en staat los van de zes gratis skills, die geen server starten en geen inlog vragen. Zie [de README daarvan](plugins/rankbyai/README.md) (Engels).
+[`plugins/rankbyai`](plugins/rankbyai) is de MCP-koppeling van Rank By AI met tien skills, voor wie een account bij Rank By AI heeft. Hij staat in dezelfde marketplace als `rankbyai@rankbyai` en staat los van de zes gratis skills, die geen server starten en geen inlog vragen. Zie [de README daarvan](plugins/rankbyai/README.md) (Engels).
 
 | Skill | Wat het doet |
 |---|---|
@@ -111,6 +111,7 @@ Overal te gebruiken: `--lang en|nl` (de taal van het rapport), `--audience owner
 | [`ai-visibility-audit`](plugins/rankbyai/skills/ai-visibility-audit/SKILL.md) | Waar het bedrijf genoemd wordt en waar niet, waarom, en de paar wijzigingen met de meeste kans |
 | [`weekly-prompt-panel`](plugins/rankbyai/skills/weekly-prompt-panel/SKILL.md) | Elke week dezelfde vragen in vier assistenten, op je eigen sleutels, en de geciteerde sites zonder jou als werklijst |
 | [`ai-boost-loop`](plugins/rankbyai/skills/ai-boost-loop/SKILL.md) | Tellen, gaten vinden, herstellen en opnieuw tellen |
+| [`verify-ai-visibility`](plugins/rankbyai/skills/verify-ai-visibility/SKILL.md) | Na een wijziging aan je site: leest hem opnieuw als de AI-crawlers, zet de tellingen naast die van ervoor en geeft per controle PASS, FAIL of NOT MEASURED |
 | [`local-sources`](plugins/rankbyai/skills/local-sources/SKILL.md) | Zorgt dat je op de gidsen, lijsten, reviewsites en forums komt die de antwoorden citeren, en legt het bewijs vast |
 | [`daily-article`](plugins/rankbyai/skills/daily-article/SKILL.md) | De pagina van de dag voor een zoekopdracht die de site bijna wint, als concept in je eigen websitesysteem |
 | [`study-cascade`](plugins/rankbyai/skills/study-cascade/SKILL.md) | Eén onderzoek als zes concepten: blog, documentatie, YouTube-script, LinkedIn, Facebook en X |
@@ -126,6 +127,7 @@ Overal te gebruiken: `--lang en|nl` (de taal van het rapport), `--audience owner
 .cursor-plugin/        plugin.json en marketplace.json voor Cursor
 skills/                de zes gratis skills, elk met een SKILL.md
 gemini-extension.json  de extensie voor Gemini CLI
+server.json            de koppeling zoals het MCP Registry die beschrijft (rankbyai.live/api/mcp)
 scripts/rankbyai.mjs   het hulpscript; scripts/lib/ bevat de onderdelen
 plugins/rankbyai/      de Rank By AI-koppeling (account nodig)
 examples/              voorbeelden van de vier skills die met het script rapporteren

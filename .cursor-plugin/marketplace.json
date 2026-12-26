@@ -16,7 +16,7 @@
     {
       "name": "rankbyai",
       "source": "./plugins/rankbyai",
-      "description": "The Rank By AI MCP connector and its nine skills. Needs a Rank By AI account."
+      "description": "The Rank By AI MCP connector and its ten skills. Needs a Rank By AI account."
     }
   ]
 }
