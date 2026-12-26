@@ -16,7 +16,7 @@
     {
       "name": "rankbyai",
       "source": "./plugins/rankbyai",
-      "description": "The Rank By AI MCP connector and its nine skills: measure the AI answers, ask your questions every week, work the sources, write the pages, turn a study into drafts and report each month. Needs a Rank By AI account.",
+      "description": "The Rank By AI MCP connector and its ten skills: measure the AI answers, ask your questions every week, check a change to your site, work the sources, write the pages, turn a study into drafts and report each month. Needs a Rank By AI account.",
       "category": "productivity",
       "tags": ["local-seo", "ai-visibility", "mcp"]
     }

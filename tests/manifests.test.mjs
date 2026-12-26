@@ -14,7 +14,7 @@ const isDir = (p) => existsSync(p) && statSync(p).isDirectory();
 const FREE_SKILLS = ['ai-visibility-weekly-system', 'buyer-questions', 'citation-index-lookup', 'local-aeo-audit', 'local-business-page', 'social-corroboration-check'];
 /** The free skills that run scripts/rankbyai.mjs. The social check reads pages the script refuses on purpose, so its agent uses curl. */
 const SCRIPT_SKILLS = FREE_SKILLS.filter((s) => s !== 'social-corroboration-check');
-const CONNECTOR_SKILLS = ['ai-boost-loop', 'ai-visibility-audit', 'daily-article', 'local-sources', 'monthly-report', 'rankbyai-operator-playbook', 'rankbyai-setup', 'study-cascade', 'weekly-prompt-panel'];
+const CONNECTOR_SKILLS = ['ai-boost-loop', 'ai-visibility-audit', 'daily-article', 'local-sources', 'monthly-report', 'rankbyai-operator-playbook', 'rankbyai-setup', 'study-cascade', 'verify-ai-visibility', 'weekly-prompt-panel'];
 /** One campaign per skill of block 15.4, so a visit says which skill it came from. */
 const CAMPAIGNS = { 'ai-visibility-weekly-system': 'RB010', 'social-corroboration-check': 'RB011', 'ai-boost-loop': 'RB012', 'rankbyai-operator-playbook': 'RB013', 'weekly-prompt-panel': 'RB014', 'study-cascade': 'RB015' };
 const KEBAB = /^[a-z0-9]+(?:[-.][a-z0-9]+)*$/;
@@ -156,7 +156,7 @@ describe('the skills', () => {
     }
   });
 
-  it('the connector plugin is the copy of plugins/rankbyai with its nine skills and its MCP server', () => {
+  it('the connector plugin is the copy of plugins/rankbyai with its ten skills and its MCP server', () => {
     const dir = join(ROOT, 'plugins', 'rankbyai');
     assert.deepEqual(readdirSync(join(dir, 'skills')).sort(), CONNECTOR_SKILLS);
     for (const s of readdirSync(join(dir, 'skills'))) assert.equal(frontmatter(readFileSync(join(dir, 'skills', s, 'SKILL.md'), 'utf8')).name, s);
@@ -164,7 +164,7 @@ describe('the skills', () => {
     for (const f of ['LICENSE', 'README.md', 'assets/logo.png']) assert.ok(existsSync(join(dir, f)), f);
   });
 
-  it('Claude Code, Codex and Cursor each reach all 15 skills through their marketplace, and Gemini CLI reads the six in skills/', () => {
+  it('Claude Code, Codex and Cursor each reach all 16 skills through their marketplace, and Gemini CLI reads the six in skills/', () => {
     const skillsIn = (dir) => readdirSync(join(ROOT, dir, 'skills')).filter((s) => existsSync(join(ROOT, dir, 'skills', s, 'SKILL.md')));
     const reached = {
       claude: json('.claude-plugin/marketplace.json').plugins.map((p) => p.source),
@@ -172,8 +172,8 @@ describe('the skills', () => {
       cursor: json('.cursor-plugin/marketplace.json').plugins.map((p) => p.source),
     };
     for (const [client, dirs] of Object.entries(reached)) assert.deepEqual(dirs.flatMap(skillsIn).sort(), [...FREE_SKILLS, ...CONNECTOR_SKILLS].sort(), client);
-    assert.equal(FREE_SKILLS.length + CONNECTOR_SKILLS.length, 15);
-    // Gemini's manifest has no field for skills: it loads the folder skills/ beside it. The README gives the way to the other nine.
+    assert.equal(FREE_SKILLS.length + CONNECTOR_SKILLS.length, 16);
+    // Gemini's manifest has no field for skills: it loads the folder skills/ beside it. The README gives the way to the other ten.
     const gemini = json('gemini-extension.json');
     assert.equal(gemini.name, 'rankbyai');
     assert.equal(gemini.version, json('plugins/rankbyai/.claude-plugin/plugin.json').version, 'the version of the connector it points at');
