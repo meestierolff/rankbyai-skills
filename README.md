@@ -126,6 +126,7 @@ Options everywhere: `--lang en|nl` (the report’s language), `--audience owner|
 .cursor-plugin/        plugin.json and marketplace.json for Cursor
 skills/                the six free skills, one SKILL.md each
 gemini-extension.json  the extension for Gemini CLI
+server.json            the connector as the MCP Registry describes it (rankbyai.live/api/mcp)
 scripts/rankbyai.mjs   the helper script; scripts/lib/ holds its parts
 plugins/rankbyai/      the Rank By AI connector (account needed)
 examples/              sample output of the four skills that report with the script

@@ -112,6 +112,22 @@ describe('the manifests', () => {
   });
 });
 
+describe('server.json, the connector as the MCP Registry describes it', () => {
+  // The app repository holds the same file for its own server; both are held to the version of plugins/rankbyai.
+  it('carries the version of plugins/rankbyai and the address its manifests use', () => {
+    const server = json('server.json');
+    for (const f of ['.claude-plugin', '.codex-plugin', '.cursor-plugin']) assert.equal(server.version, json(`plugins/rankbyai/${f}/plugin.json`).version, f);
+    assert.equal(server.name, 'live.rankbyai/rankbyai');
+    assert.equal(server.title, 'Rank By AI');
+    assert.ok(server.description.length > 0 && server.description.length <= 100, 'the registry takes 100 characters at most');
+    assert.deepEqual(server.remotes, [{ type: 'streamable-http', url: json('plugins/rankbyai/.mcp.json').mcpServers.rankbyai.url }]);
+  });
+
+  it('leaves the free plugin of this folder at its own version', () => {
+    assert.equal(json('.claude-plugin/plugin.json').version, '1.1.0');
+  });
+});
+
 describe('the skills', () => {
   it('the six free skills each have a SKILL.md with name, description, steps, rules and an example', () => {
     assert.deepEqual(readdirSync(join(ROOT, 'skills')).sort(), FREE_SKILLS);
