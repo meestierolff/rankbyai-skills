@@ -55,7 +55,7 @@ Two or three that are kept correct. For a local business: YouTube and Facebook, 
 
 ## Where this comes from
 
-The [@illyism Social & SEO Study](https://x.com/illyism/status/2135582853371248691) of December 2026: 1,200,615 rows of Google’s top 100, 267,097 domains, 2,786 home pages read. What it saw:
+A published study of December 2026, not a measurement of ours: 1,200,615 rows of Google’s top 100, 267,097 domains, 2,786 home pages read. What it saw:
 
 - sites with a dead profile link stood about 10 places lower (25 such sites);
 - a visible link went with 0.72 of a place higher, each extra `sameAs` entry with 0.65 lower;
